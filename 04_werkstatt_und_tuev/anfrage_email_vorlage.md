@@ -1,25 +1,29 @@
 # E-Mail-Vorlage: Machbarkeit und Kostenschätzung
 
-**Betreff:** Anfrage: zwei flache Ratschen-Seitenständer mit Kontur-Fersenwippe
+**Betreff:** Anfrage: zwei Ratschen-Seitenständer als Einzelanfertigung inkl. Nachweisen und §-21-Abnahme
 
 Guten Tag,
 
-ich suche einen erfahrenen Motorrad-Sonderumbaubetrieb, beispielsweise aus dem Behindertenumbau oder Gespannbau, für zwei fahrzeugspezifische Einzelanfertigungen:
+ich suche einen Fachbetrieb für die Entwicklung und Fertigung von **zwei fahrzeugspezifischen Ratschen-Seitenständern**. Könnten Sie die Machbarkeit einschätzen und eine grobe Kostenschätzung einschließlich Prüfung und Abnahme abgeben?
+
+**Das Projekt können Sie direkt im Browser ansehen, ohne Download oder Installation:**
+
+- **Projekt-Übersicht mit Zeichnung und Unterlagen:** https://mariokobolla.github.io/motorrad-ratschen-seitenstaender/
+- **Interaktives 3D-Modell:** https://mariokobolla.github.io/motorrad-ratschen-seitenstaender/03_konstruktion_und_zeichnungen/seitenstaender_3d.html
+- **Funktionsanimation:** https://mariokobolla.github.io/motorrad-ratschen-seitenstaender/03_konstruktion_und_zeichnungen/seitenstaender_animation.html
+
+Vorgesehen ist jeweils ein Einzelstück für:
 
 - Honda CRF1100L Africa Twin, Typ SD09, Baujahr 2020; statische Mindest-Auslegungslast 600 kg.
 - Honda NC750X, Typ RH09, Baujahr 2024; statische Mindest-Auslegungslast 500 kg. RH09 gehört zur NC750X; die Fahrzeugdaten werden am Fahrzeugschein geprüft.
 
-Gewünscht ist ein rein mechanischer, verdrehsicherer Seitenständer ohne Hydraulik, zusätzliche Elektronik, Bowdenzug, Lenkerhebel oder äußeres Gestänge. Das Vierkant-Teleskop aus Edelstahl 1.4301 soll außen ca. 35 × 35 mm und innen ca. 25 × 25 mm messen. Ein gehärtetes Quer-Sperrplättchen mit flacher Blattfeder soll sieben Sägezahnstufen von −3 bis +3 mit je 15 mm Abstand formschlüssig halten; 0 entspricht der Originallänge. Die Selbsthemmung durch einen 7°–10°-Hinterschnitt unter mehr als 100 kg Stützlast ist ein Konstruktionsziel, das rechnerisch auszulegen sowie am Musterstück trocken, nass und leicht verölt für eine mögliche §-21-Begutachtung praktisch zu prüfen und nachzuweisen ist. Eine innenliegende Edelstahl-Zugfeder 1.4310 mit angestrebten ca. 30–40 N soll das entlastete und entriegelte Teleskop auf −3 zurückziehen.
+Das rein mechanische Konzept nutzt ein verdrehsicheres Edelstahl-Vierkant-Teleskop (1.4301, außen ca. 35 × 35 mm, innen ca. 25 × 25 mm) mit sieben Sägezahnstufen von −3 bis +3, je 15 mm Abstand und insgesamt 90 mm Hub. Stufe 0 entspricht der Originallänge. Eine innenliegende Zugfeder (1.4310, Ziel ca. 30–40 N) soll das lastfreie, entriegelte Teleskop auf −3 einziehen. Bedient wird ausschließlich per Stiefel über Trittbügel und flache Fersenwippe mit ca. 4 mm Hub – ohne Bowdenzug, Lenkerhebel oder äußeres Gestänge.
 
-Der Ständer soll mit dem linken Stiefel ausgeklappt und über einen seitlichen Trittbügel gegen die Zugfeder stufenweise verlängert werden. Beim lastfreien Einklappen soll eine konturtreue Fersenwippe aus 3-mm-Edelstahl-U-Blech mit ca. 4 mm Federweg das Sperrplättchen direkt entriegeln. Eine flexible CR/NBR-Schutzkappe und ein umlaufender Schutzkragen von ca. 3 mm sollen Wippe und Rastmechanik schützen; die Rast- und Wippenmechanik soll einschließlich Kragen vorne nur ca. 12–14 mm überstehen. Eine fest angeschweißte, leicht ballige Fußplatte ohne Gelenk soll auch auf geeignetem geneigtem Boden sicheren Stand bieten.
+Vorgesehen sind eine feste, leicht ballige Fußplatte ohne Gelenk, Trockenlaufbuchsen, CR/TPU-Faltenbalg mit Ø-4-mm-Abläufen sowie eine CR/NBR-Wippenschutzkappe mit 3-mm-Schutzkragen. Der vordere Überstand der Mechanik soll insgesamt ca. 12–14 mm betragen.
 
-Ein mit Edelstahlschellen befestigter Faltenbalg aus CR (Neopren®) oder TPU, möglichst ein kostengünstiges Normteil, soll Teleskop und Verzahnung vor Schmutz und Hochdruckwasser schützen; die Gleitbuchsen sollen fettfrei trockenlaufen. Vorgesehen sind Ø-4-mm-Luft-/Ablaufbohrungen am unteren Balgbund und unten durch Innenrohr/Fußplatte. Da der Auspuff bei beiden Motorrädern rechts verläuft, wird links eine geringere Wärmebelastung angenommen. Bitte prüfen Sie dennoch die Temperatur am Einbauort sowie die Beständigkeit der konkreten Materialmischung gegen das eingesetzte Kettenfett, UV und Reinigung, außerdem Abdichtung, Entwässerung und Restfestigkeit.
+**Die Lastsicherung ist ausdrücklich noch nachzuweisen:** Die Selbsthemmung durch ca. 7°–10° Hinterschnitt unter mehr als 100 kg Stützlast ist ein Auslegungsziel, keine bewiesene Eigenschaft. Erforderlich sind die rechnerische Auslegung und praktische Musterprüfungen **trocken, nass und leicht verölt**, einschließlich Schutz gegen unbeabsichtigtes Entriegeln. Originaler Seitenständerschalter, geeignete doppelte Rückholfeder und mindestens serienmäßige Schräglagenfreiheit sollen erhalten bleiben.
 
-Wichtig sind mir der Erhalt des originalen Seitenständerschalters, eine geeignete doppelte Rückholfeder für den Schwenkständer, sichere Rastung und mindestens serienmäßige Schräglagenfreiheit. Können Sie bitte insbesondere beurteilen, ob Riegelfreigabe und Federeinzug aus jeder Stufe, Selbsthemmung und Schutz vor unbeabsichtigtem Auslösen auch bei wechselnder Belastung, die sichere Stiefelbedienung sowie der Freigang an beiden Fahrzeugen realisierbar sind?
-
-Über eine Machbarkeitseinschätzung und grobe Kostenschätzung für Konstruktion, Fertigung, Montage und Prüfung **für beide Einzelanfertigungen einschließlich einer gegebenenfalls erforderlichen TÜV-Einzelabnahme nach § 21 StVZO** würde ich mich freuen. Bitte nennen Sie auch Zeitrahmen, erforderliche Fahrzeugvorstellung und gegebenenfalls zusätzliche Prüf- oder Behördenkosten. Den konkreten Abnahmeweg bitte ich vor Fertigungsbeginn mit einer befugten Prüfstelle zu klären.
-
-Zur Abstimmung kann ich die aktuelle Prinzipzeichnung `seitenstaender_zeichnung.svg`, die interaktive Funktionsanimation `seitenstaender_animation.html` und Fahrzeugfotos übermitteln. Die Darstellungen sind mit den Fahrzeugmaßen und Anforderungen abzugleichen; insbesondere sind Lastsicherheit und Standsicherheit nachzuweisen.
+Bitte berücksichtigen Sie in Ihrer Einschätzung Aufmaß, Konstruktion, Fertigung, Montage, Festigkeits-/Lastsicherungsnachweise und die **Einzelabnahme nach § 21 StVZO, soweit für den Umbau erforderlich**. Den konkreten Abnahmeweg bitte vor Fertigungsbeginn mit einer befugten Prüfstelle abstimmen. Welche Kosten und welcher Zeitrahmen wären für beide Einzelstücke zu erwarten, und wann müssten die Fahrzeuge vorgestellt werden? Fahrzeugfotos und weitere Aufmaße kann ich zur Abstimmung bereitstellen. Zeichnung, Animation und 3D-Modell sind Konzeptdarstellungen, keine Fertigungsfreigabe.
 
 Vielen Dank für Ihre Rückmeldung.
 
