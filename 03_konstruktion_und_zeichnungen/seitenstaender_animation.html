@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ratschen-Seitenständer (±3 Stufen) – Konzept-Animation</title>
+  <style>
+    * { box-sizing: border-box; font-family: "Segoe UI", Arial, sans-serif; }
+    body { margin: 0; padding: 18px; background: #0f172a; color: #f8fafc; display: flex; flex-direction: column; align-items: center; }
+    .container { max-width: 1060px; width: 100%; background: #ffffff; color: #0f172a; border-radius: 12px; padding: 18px; box-shadow: 0 20px 45px rgba(0,0,0,0.4); }
+    .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 12px; }
+    h1 { margin: 0; font-size: 19px; color: #0f172a; }
+    .sub { font-size: 12.5px; color: #475569; margin-top: 3px; }
+    .disclaimer { font-size: 11.5px; color: #92400e; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 6px; padding: 6px 10px; margin-bottom: 12px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    button { border: 1.5px solid #cbd5e1; background: #f8fafc; color: #1e293b; padding: 8px 12px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+    button:hover { background: #e2e8f0; }
+    button.active { background: #2563eb; color: #ffffff; border-color: #1d4ed8; }
+    button.play-btn { background: #16a34a; color: #ffffff; border-color: #15803d; }
+    button.play-btn.paused { background: #d97706; border-color: #b45309; }
+    .story-bar { background: #eff6ff; border-left: 5px solid #2563eb; padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 54px; }
+    .story-title { font-weight: 700; font-size: 14.5px; color: #1e3a8a; }
+    .story-desc { font-size: 13px; color: #334155; margin-top: 2px; }
+    .badge { padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .badge-safe { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .badge-lock { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .badge-move { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .views { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; }
+    @media (max-width: 850px) { .views { grid-template-columns: 1fr; } }
+    .panel { border: 1.5px solid #cbd5e1; border-radius: 8px; background: #f8fafc; overflow: hidden; }
+    .panel-title { background: #e2e8f0; padding: 7px 12px; font-size: 12.5px; font-weight: 700; color: #1e293b; display: flex; justify-content: space-between; }
+    svg { display: block; width: 100%; height: auto; background: #ffffff; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div>
+      <h1>Ratschen-Seitenständer (±3 Stufen) – Konzept-Animation</h1>
+      <div class="sub">Flache Mechanik (~12–14 mm) | CR/TPU-Faltenbalg | Feste Fußplatte (ballig) | Trockenlauf-Buchsen</div>
+    </div>
+    <button id="btnPlay" class="play-btn" onclick="togglePlay()">⏸ Pause</button>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Hinweis (Konzept-Visualisierung):</strong> Diese Animation zeigt das angestrebte Funktionsprinzip. Festigkeit, Reibwerte (trocken/nass/ölig) und Lastsicherung müssen durch den Fachbetrieb am Funktionsmuster erprobt und im Rahmen der TÜV-Einzelabnahme (§ 21 StVZO) nachgewiesen werden.
+  </div>
+
+  <div class="controls">
+    <button id="btnS0" onclick="selectScene(0)">1. Ausklappen (-3 / Böschung)</button>
+    <button id="btnS1" onclick="selectScene(1)">2. Parken auf 0 (Ebene)</button>
+    <button id="btnS2" onclick="selectScene(2)">3. Parken auf +3 (Graben)</button>
+    <button id="btnS3" onclick="selectScene(3)">4. Last-Verhalten (zu prüfen)</button>
+    <button id="btnS4" onclick="selectScene(4)">5. Losfahren &amp; Einklappen</button>
+  </div>
+
+  <div class="story-bar">
+    <div>
+      <div id="storyTitle" class="story-title">Szene 1</div>
+      <div id="storyDesc" class="story-desc">Beschreibung...</div>
+    </div>
+    <div id="statusBadge" class="badge badge-safe">STELLUNG: -3</div>
+  </div>
+
+  <div class="views">
+    <!-- LINKES PANEL: MOTORRAD & STIEFEL -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>LIVE-SZENE AM MOTORRAD (LINKE SEITE)</span>
+        <span>◀ VORNE | HINTEN ▶</span>
+      </div>
+      <svg id="svgScene" viewBox="0 0 500 420">
+        <defs>
+          <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 1 L10 5 L0 9z" fill="#2563eb"/>
+          </marker>
+          <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 1 L10 5 L0 9z" fill="#d97706"/>
+          </marker>
+          <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 1 L10 5 L0 9z" fill="#dc2626"/>
+          </marker>
+        </defs>
+
+        <!-- Hintergrund -->
+        <rect x="0" y="0" width="500" height="420" fill="#f8fafc"/>
+        <!-- Dynamischer Boden -->
+        <polygon id="groundPoly" points="0,305 500,305 500,420 0,420" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+        <text id="groundLabel" x="20" y="405" font-size="12" font-weight="bold" fill="#475569">Untergrund: Ebene</text>
+
+        <!-- Motorrad-Kontur (Hinterrad, Schwinge, Fußraste) -->
+        <g opacity="0.88">
+          <circle cx="430" cy="230" r="95" fill="none" stroke="#334155" stroke-width="22"/>
+          <circle cx="430" cy="230" r="55" fill="none" stroke="#94a3b8" stroke-width="3"/>
+          <path d="M 430 230 L 240 160 L 180 110 L 340 110 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2.5"/>
+          <rect x="205" y="132" width="32" height="10" rx="3" fill="#475569"/>
+          <text x="195" y="125" font-size="10.5" fill="#475569" text-anchor="end">Fußraste</text>
+        </g>
+
+        <!-- SEITENSTÄNDER-GRUPPE (Drehpunkt 240, 160) -->
+        <g id="standGroup" transform="translate(240, 160) rotate(20)">
+          <!-- Innenrohr (gleitet nach unten: +ext) -->
+          <g id="innerBarGroup" transform="translate(0, 0)">
+            <rect x="-8" y="30" width="16" height="115" fill="#f1f5f9" stroke="#0f172a" stroke-width="2"/>
+            <!-- Blauer Trittbügel -->
+            <rect x="8" y="118" width="22" height="8" rx="2" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+            <!-- FESTE, LEICHT BALLIGE FUSSPLATTE (KEIN GELENK!) -->
+            <path d="M -20 144 L 20 144 L 21 151 Q 0 156 -21 151 Z" fill="#334155" stroke="#0f172a" stroke-width="1.6"/>
+          </g>
+
+          <!-- Dynamischer CR/TPU-Faltenbalg in Live-Szene (zwischen y=90 und y=116+ext) -->
+          <path id="sceneBellowsL" d="" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+          <path id="sceneBellowsR" d="" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+
+          <!-- Außenrohr (fest am Drehpunkt) -->
+          <rect x="-12" y="0" width="24" height="92" rx="2" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+          <!-- Flache Fersen-Wippe + Gummikappe + 3-mm-Schutzkragen VORNE (links) -->
+          <rect x="-16" y="54" width="4" height="32" fill="#475569"/>
+          <g id="sceneWippe" transform="translate(0,0)">
+            <rect x="-19" y="57" width="6" height="26" rx="2" fill="#f59e0b" stroke="#0f172a" stroke-width="1.4"/>
+          </g>
+          <!-- Drehbolzen -->
+          <circle cx="0" cy="0" r="6" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+        </g>
+
+        <!-- Last-Pfeil -->
+        <g id="loadArrow" opacity="0">
+          <line x1="218" y1="150" x2="188" y2="235" stroke="#dc2626" stroke-width="4" marker-end="url(#arrR)"/>
+          <rect x="115" y="168" width="88" height="22" rx="4" fill="#fee2e2" stroke="#dc2626"/>
+          <text x="159" y="183" font-size="11" font-weight="bold" fill="#991b1b" text-anchor="middle">LAST ~100 kg</text>
+        </g>
+
+        <!-- ANIMIERTER STIEFEL -->
+        <g id="bootGroup" transform="translate(90, 260)" opacity="0">
+          <path d="M -28 -36 L 6 -36 L 10 -6 L 42 4 L 42 18 L -28 18 Z" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+          <rect x="-28" y="14" width="70" height="6" rx="2" fill="#0f172a"/>
+          <text id="bootLabel" x="5" y="-42" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">Stiefel</text>
+        </g>
+
+        <!-- Comic-Blase -->
+        <g id="comicPop" transform="translate(185, 250)" opacity="0">
+          <rect x="-46" y="-14" width="92" height="24" rx="12" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+          <text id="comicPopText" x="0" y="2" font-size="11.5" font-weight="bold" fill="#854d0e" text-anchor="middle">KLACK!</text>
+        </g>
+
+        <!-- INSET OBEN LINKS: NEIGUNGSANZEIGE HECKANSICHT -->
+        <g transform="translate(12, 12)">
+          <rect x="0" y="0" width="128" height="106" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="64" y="16" font-size="10" font-weight="bold" fill="#475569" text-anchor="middle">HECK-NEIGUNG</text>
+          <line x1="15" y1="88" x2="113" y2="88" stroke="#94a3b8" stroke-width="1.5"/>
+          <g id="miniBike" transform="translate(64, 86) rotate(-12)">
+            <rect x="-7" y="-28" width="14" height="28" rx="3" fill="#334155"/>
+            <path d="M -18 -48 L 18 -48 L 14 -26 L -14 -26 Z" fill="#dc2626" stroke="#0f172a" stroke-width="1.2"/>
+            <line x1="-22" y1="-50" x2="22" y2="-50" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <text id="leanText" x="64" y="101" font-size="10.5" font-weight="bold" fill="#16a34a" text-anchor="middle">Neigung: -12° (Top!)</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- RECHTES PANEL: RÖNTGENBLICK FLACHE MECHANIK + FALTENBALG -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>RÖNTGENBLICK: MECHANIK &amp; FALTENBALG</span>
+        <span id="stepCounter" style="color:#2563eb;">STUFE: -3</span>
+      </div>
+      <svg id="svgMech" viewBox="0 0 380 420">
+        <rect x="0" y="0" width="380" height="420" fill="#ffffff"/>
+        <text x="15" y="22" font-size="11" font-weight="bold" fill="#475569">◀ VORNE (FLACH + SCHMUTZGESCHÜTZT)</text>
+
+        <!-- Außenrohr Rahmen (y = 35..195) -->
+        <rect x="165" y="35" width="70" height="160" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.5"/>
+        <!-- Gummipuffer oben -->
+        <rect x="170" y="38" width="60" height="8" fill="#1e293b"/>
+        <text x="242" y="45" font-size="9.5" fill="#475569">Gummipuffer (-3)</text>
+
+        <!-- BEWEGLICHES INNENROHR + SÄGEZÄHNE + BALLIGE FUSSPLATTE -->
+        <g id="mechInnerGroup" transform="translate(0, 0)">
+          <rect x="174" y="46" width="52" height="184" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+          <!-- Zentralbohrung + Ablaufkanal -->
+          <rect x="190" y="46" width="20" height="115" fill="#e2e8f0" stroke="#94a3b8" stroke-dasharray="3,2"/>
+          <line x1="200" y1="161" x2="200" y2="240" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="3,2"/>
+          <!-- Querstift Federanker -->
+          <circle cx="200" cy="122" r="4" fill="#2563eb" stroke="#0f172a" stroke-width="1"/>
+
+          <!-- 7 SÄGEZÄHNE auf der LINKEN Seite (7°–10° Hinterschnitt, Abstand 14 px) -->
+          <g id="sawTeeth" stroke="#0f172a" stroke-width="1.2">
+            <path d="M 174 68 L 190 70 L 174 79 Z" fill="#cbd5e1"/> <!-- +3 -->
+            <path d="M 174 82 L 190 84 L 174 93 Z" fill="#cbd5e1"/> <!-- +2 -->
+            <path d="M 174 96 L 190 98 L 174 107 Z" fill="#cbd5e1"/> <!-- +1 -->
+            <path d="M 174 110 L 190 112 L 174 121 Z" fill="#cbd5e1"/> <!--  0 -->
+            <path d="M 174 124 L 190 126 L 174 135 Z" fill="#cbd5e1"/> <!-- -1 -->
+            <path d="M 174 138 L 190 140 L 174 149 Z" fill="#cbd5e1"/> <!-- -2 -->
+            <path d="M 174 152 L 190 154 L 174 163 Z" fill="#fee2e2"/> <!-- -3 -->
+          </g>
+          <g font-size="8.5" font-weight="bold" fill="#334155">
+            <text x="193" y="75">+3</text>
+            <text x="193" y="89">+2</text>
+            <text x="193" y="103">+1</text>
+            <text x="193" y="117">0</text>
+            <text x="193" y="131">-1</text>
+            <text x="193" y="145">-2</text>
+            <text x="193" y="159" fill="#dc2626">-3</text>
+          </g>
+
+          <!-- Trittbügel rechts -->
+          <rect x="226" y="214" width="32" height="9" rx="2" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+          <text x="264" y="222" font-size="9.5" font-weight="bold" fill="#2563eb">Trittbügel</text>
+
+          <!-- Feste, leicht ballige Fußplatte (mit Ablaufloch) -->
+          <path d="M 156 230 L 244 230 L 246 239 Q 200 246 154 239 Z" fill="#334155" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="200" y1="230" x2="200" y2="243" stroke="#ffffff" stroke-width="2"/>
+        </g>
+
+        <!-- DYNAMISCHE ZUGFEDER (V2A, oben fest bei y=45, unten am Querstift y=122+ext) -->
+        <path id="tensionSpring" d="" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+
+        <!-- Trockenlauf-Gleitbuchse (igus) -->
+        <rect x="165" y="183" width="9" height="12" fill="#d97706" stroke="#0f172a" stroke-width="1"/>
+        <rect x="226" y="183" width="9" height="12" fill="#d97706" stroke="#0f172a" stroke-width="1"/>
+        <text x="242" y="192" font-size="9.5" fill="#475569">Trocken-Buchse (igus)</text>
+
+        <!-- DYNAMISCHER CR/TPU-FALTENBALG ("Ziehharmonika") + Ablaufloch -->
+        <path id="mechBellowsL" d="" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+        <path id="mechBellowsR" d="" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle id="bellowsDrain" cx="171" cy="210" r="2.6" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+
+        <!-- FLACHE SPERR- & WIPPEN-MECHANIK LINKS -->
+        <rect x="148" y="132" width="17" height="54" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.6"/>
+        <path d="M 152 136 Q 149 147 154 156" fill="none" stroke="#475569" stroke-width="2"/>
+        <!-- Kurzer Quer-Sperrriegel bei Y=152..160 -->
+        <g id="mechPawl" transform="translate(0, 0)">
+          <rect x="155" y="152" width="33" height="8" rx="1" fill="#dc2626" stroke="#0f172a" stroke-width="1.3"/>
+        </g>
+        <!-- Kontur-Fersenwippe + Gummikappe + 3-mm-Schutzkragen -->
+        <g id="mechWippe" transform="translate(0, 0)">
+          <path d="M 142 148 L 148 148 L 148 192 L 141 192 L 141 165 Z" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+          <path d="M 140 146 L 149 146 L 149 194 L 140 194" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <circle cx="146" cy="162" r="2.8" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+        </g>
+
+        <!-- Beschriftung flache Mechanik -->
+        <text x="135" y="128" font-size="9.5" font-weight="bold" fill="#dc2626" text-anchor="end">Kurzer Quer-Riegel</text>
+        <text x="135" y="140" font-size="9" fill="#475569" text-anchor="end">(+ Blattfeder)</text>
+        <text x="135" y="168" font-size="9.5" font-weight="bold" fill="#b45309" text-anchor="end">Wippe + Gummikappe</text>
+        <text x="135" y="180" font-size="9" fill="#475569" text-anchor="end">(~12–14 mm + Kragen)</text>
+        <text x="135" y="212" font-size="9.5" font-weight="bold" fill="#1e293b" text-anchor="end">CR/TPU-Faltenbalg</text>
+        <text x="135" y="224" font-size="9" fill="#dc2626" text-anchor="end">(+ Ablaufloch)</text>
+
+        <!-- Sicherheits-Hinweis-Box im Röntgenblick -->
+        <g id="lockNotice" transform="translate(15, 344)">
+          <rect x="0" y="0" width="350" height="64" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+          <text id="lockNoticeTitle" x="175" y="24" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Zustand: Bereit</text>
+          <text id="lockNoticeSub" x="175" y="45" font-size="10.5" fill="#475569" text-anchor="middle">Auslegungsziel: 7°–10° Hinterschnitt (am Muster prüfen)</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<script>
+  const scenes = [
+    {
+      title: "1. Ausklappen auf -3 (Boden links zu hoch)",
+      desc: "Ständer startet auf -3 (-45 mm). Er schwenkt selbst an einer hohen Böschung links frei bis an den vorderen Endanschlag.",
+      groundY: 296, groundText: "Untergrund: Böschung links (+45 mm hoch)", duration: 3600
+    },
+    {
+      title: "2. Parken auf Stufe 0 (Ebener Boden)",
+      desc: "Stiefel drückt auf Trittbügel (ca. 3–4 kg) bis zum Bodenkontakt. Faltenbalg streckt sich mit, Ratsche rastet bei 0 ein → Bike anlehnen.",
+      groundY: 324, groundText: "Untergrund: Ebener Asphalt", duration: 4200
+    },
+    {
+      title: "3. Parken auf Stufe +3 (Graben links tief)",
+      desc: "Stiefel drückt das Teleskop um volle 90 mm bis auf den tieferen Grund (+3). Feste ballige Fußplatte steht stabil ohne Gelenk.",
+      groundY: 352, groundText: "Untergrund: Graben links (-45 mm tief)", duration: 4400
+    },
+    {
+      title: "4. Last-Verhalten unter ~100 kg (Nachweis am Muster nötig!)",
+      desc: "Auslegungsziel: 7°–10° Hinterschnitt + 3-mm-Schutzkragen sollen Fehlbedienung unter Last verhindern (am Muster trocken/nass/ölig zu testen!).",
+      groundY: 352, groundText: "Untergrund: Graben links (Bike lehnt drauf)", duration: 4200
+    },
+    {
+      title: "5. Losfahren & Einklappen (Fersen-Wippe)",
+      desc: "Bike aufrichten (0 kg Last!) → Ferse drückt geschützte Wippe 4 mm ein → V2A-Zugfeder zieht Rohr auf -3 zurück → Ständer klappt hoch.",
+      groundY: 352, groundText: "Abfahrt: Ständer zieht sich auf -3 ein", duration: 4800
+    }
+  ];
+
+  let isPlaying = true;
+  let currentScene = 0;
+  let sceneTime = 0;
+  let lastTs = null;
+
+  const standGroup = document.getElementById("standGroup");
+  const innerBarGroup = document.getElementById("innerBarGroup");
+  const sceneBellowsL = document.getElementById("sceneBellowsL");
+  const sceneBellowsR = document.getElementById("sceneBellowsR");
+  const sceneWippe = document.getElementById("sceneWippe");
+  const bootGroup = document.getElementById("bootGroup");
+  const bootLabel = document.getElementById("bootLabel");
+  const loadArrow = document.getElementById("loadArrow");
+  const comicPop = document.getElementById("comicPop");
+  const comicPopText = document.getElementById("comicPopText");
+  const groundPoly = document.getElementById("groundPoly");
+  const groundLabel = document.getElementById("groundLabel");
+  const miniBike = document.getElementById("miniBike");
+  const leanText = document.getElementById("leanText");
+
+  const mechInnerGroup = document.getElementById("mechInnerGroup");
+  const tensionSpring = document.getElementById("tensionSpring");
+  const mechBellowsL = document.getElementById("mechBellowsL");
+  const mechBellowsR = document.getElementById("mechBellowsR");
+  const bellowsDrain = document.getElementById("bellowsDrain");
+  const mechPawl = document.getElementById("mechPawl");
+  const mechWippe = document.getElementById("mechWippe");
+  const stepCounter = document.getElementById("stepCounter");
+  const lockNoticeTitle = document.getElementById("lockNoticeTitle");
+  const lockNoticeSub = document.getElementById("lockNoticeSub");
+  const statusBadge = document.getElementById("statusBadge");
+
+  function lerp(a, b, t) { return a + (b - a) * Math.max(0, Math.min(1, t)); }
+  function ease(t) { t = Math.max(0, Math.min(1, t)); return t < 0.5 ? 2*t*t : -1+(4-2*t)*t; }
+
+  function drawSpring(extPx) {
+    const y0 = 45;
+    const y1 = 122 + extPx;
+    const coils = 9;
+    let d = `M 200 ${y0} L 200 ${y0+6}`;
+    const start = y0 + 6;
+    const span = (y1 - 6) - start;
+    for (let i = 0; i < coils; i++) {
+      const yy = start + (span * (i + 0.5)) / coils;
+      const xx = (i % 2 === 0) ? 194 : 206;
+      d += ` L ${xx} ${yy.toFixed(1)}`;
+    }
+    d += ` L 200 ${y1-4} L 200 ${y1}`;
+    tensionSpring.setAttribute("d", d);
+  }
+
+  function drawBellows(pathL, pathR, xL, xR, yTop, yBot, folds, amp) {
+    let dL = `M ${xL} ${yTop}`;
+    let dR = `M ${xR} ${yTop}`;
+    const step = (yBot - yTop) / (folds * 2);
+    for (let i = 0; i < folds * 2; i++) {
+      const yy = yTop + (i + 1) * step;
+      const out = (i % 2 === 0);
+      dL += ` L ${out ? xL - amp : xL + 1} ${yy.toFixed(1)}`;
+      dR += ` L ${out ? xR + amp : xR - 1} ${yy.toFixed(1)}`;
+    }
+    pathL.setAttribute("d", dL);
+    pathR.setAttribute("d", dR);
+  }
+
+  function updateUI(idx) {
+    for (let i = 0; i < 5; i++) {
+      document.getElementById("btnS"+i).classList.toggle("active", i === idx);
+    }
+    document.getElementById("storyTitle").textContent = scenes[idx].title;
+    document.getElementById("storyDesc").textContent = scenes[idx].desc;
+    const gy = scenes[idx].groundY;
+    const slopeOffset = (idx === 0) ? -12 : (idx >= 2 ? 12 : 0);
+    groundPoly.setAttribute("points", `0,${gy+slopeOffset} 500,${gy-slopeOffset} 500,420 0,420`);
+    groundLabel.textContent = scenes[idx].groundText;
+  }
+
+  function renderFrame(idx, p) {
+    let standAngle = 20;
+    let extNorm = 0; // Scene: 0..60px, Mech: 0..84px
+    let bootOp = 0, bootX = 100, bootY = 250, bootTxt = "Stiefel";
+    let loadOp = 0, bikeLean = 0;
+    let wippePress = 0, pawlPull = 0;
+    let popOp = 0, popTxt = "KLACK!", popX = 180, popY = 260;
+    let badgeTxt = "STELLUNG: -3", badgeCls = "badge badge-safe";
+    let noticeT = "Rastung verriegelt", noticeS = "Auslegungsziel: am Muster zu prüfen";
+
+    if (idx === 0) {
+      extNorm = 0;
+      if (p < 0.45) {
+        standAngle = lerp(-80, 20, ease(p / 0.45));
+        bootOp = 1;
+        bootX = lerp(285, 195, ease(p / 0.45));
+        bootY = lerp(215, 255, ease(p / 0.45));
+        bootTxt = "Ausklappen (-3)";
+        badgeTxt = "AUSKLAPPEN (-3)"; badgeCls = "badge badge-move";
+      } else {
+        standAngle = 20;
+        const t2 = ease((p - 0.45) / 0.55);
+        bikeLean = lerp(0, -12, t2);
+        loadOp = t2;
+        badgeTxt = "GEPARKT: STUFE -3"; badgeCls = "badge badge-safe";
+        noticeT = "Auslegungsziel: Hinterschnitt hält unter Last";
+        noticeS = "Ständer steht am vorderen Endanschlag";
+      }
+    } else if (idx === 1) {
+      standAngle = 20;
+      if (p < 0.55) {
+        const t1 = ease(p / 0.55);
+        extNorm = lerp(0, 0.5, t1);
+        bootOp = 1;
+        bootX = 175;
+        bootY = lerp(272, 300, t1);
+        bootTxt = "Tritt auf 0 (45 mm)";
+        const clickWave = Math.abs(Math.sin(t1 * Math.PI * 3));
+        pawlPull = (t1 > 0.05 && t1 < 0.95) ? clickWave * 5 : 0;
+        if (t1 > 0.25 && t1 < 0.85) { popOp = 1; popTxt = "KLACK!"; popX = 165; popY = 240; }
+        badgeTxt = "AUSFAHREN -> 0"; badgeCls = "badge badge-move";
+        noticeT = "Faltenbalg streckt sich mit, Ratsche klickt";
+        noticeS = "Nur ~3–4 kg Fußkraft gegen V2A-Zugfeder";
+      } else {
+        extNorm = 0.5;
+        const t2 = ease((p - 0.55) / 0.45);
+        bikeLean = lerp(0, -12, t2);
+        loadOp = t2;
+        badgeTxt = "GEPARKT: STUFE 0"; badgeCls = "badge badge-safe";
+        noticeT = "Geparkt (Stufe 0 – Originallänge)";
+        noticeS = "Feste ballige Fußplatte ohne Schmutz-Gelenk";
+      }
+    } else if (idx === 2) {
+      standAngle = 20;
+      if (p < 0.6) {
+        const t1 = ease(p / 0.6);
+        extNorm = lerp(0, 1.0, t1);
+        bootOp = 1;
+        bootX = 165;
+        bootY = lerp(272, 330, t1);
+        bootTxt = "Bis Boden (+3)";
+        const clickWave = Math.abs(Math.sin(t1 * Math.PI * 6));
+        pawlPull = (t1 > 0.03 && t1 < 0.97) ? clickWave * 5 : 0;
+        if (t1 > 0.15 && t1 < 0.9) { popOp = 1; popTxt = "KLACK-KLACK!"; popX = 155; popY = 250; }
+        badgeTxt = "AUSFAHREN -> +3"; badgeCls = "badge badge-move";
+        noticeT = "Zugfeder dehnt sich bis +3 (+45 mm)";
+        noticeS = "CR/TPU-Faltenbalg soll vor Kettenfett schützen";
+      } else {
+        extNorm = 1.0;
+        const t2 = ease((p - 0.6) / 0.4);
+        bikeLean = lerp(0, -12, t2);
+        loadOp = t2;
+        badgeTxt = "GEPARKT: STUFE +3"; badgeCls = "badge badge-safe";
+        noticeT = "Geparkt (Stufe +3)";
+        noticeS = "Ballige Fußplatte steht stabil trotz Hangneigung";
+      }
+    } else if (idx === 3) {
+      standAngle = 20;
+      extNorm = 1.0;
+      bikeLean = -12;
+      loadOp = 1;
+      bootOp = 1;
+      const bump = Math.sin(p * Math.PI * 2);
+      bootX = lerp(90, 132, Math.max(0, bump));
+      bootY = 228;
+      bootTxt = "Streifen am Kragen";
+      if (bump > 0.5) {
+        popOp = 1; popTxt = "ZIEL: SPERRE!"; popX = 145; popY = 202;
+      }
+      badgeTxt = "KONZEPT: LAST-SPERRE"; badgeCls = "badge badge-lock";
+      noticeT = "Konzeptziel: Hemmung unter Last (zu prüfen!)";
+      noticeS = "Test trocken/nass/ölig am Musterstück erforderlich";
+    } else if (idx === 4) {
+      if (p < 0.25) {
+        standAngle = 20; extNorm = 1.0;
+        const t1 = ease(p / 0.25);
+        bikeLean = lerp(-12, 0, t1);
+        loadOp = 1 - t1;
+        badgeTxt = "AUFRICHTEN (0 kg LAST)"; badgeCls = "badge badge-move";
+        noticeT = "Ständer entlastet (0 kg)";
+        noticeS = "Riegel ist jetzt ohne Last leicht beweglich";
+      } else if (p < 0.45) {
+        standAngle = 20; extNorm = 1.0;
+        const t2 = ease((p - 0.25) / 0.2);
+        bootOp = 1; bootX = lerp(95, 132, t2); bootY = 228; bootTxt = "Ferse drückt Wippe";
+        wippePress = t2 * 4;
+        pawlPull = t2 * 10;
+        badgeTxt = "WIPPE ENTRIEGELT"; badgeCls = "badge badge-move";
+        noticeT = "Fersen-Wippe (4 mm) zieht Riegel raus";
+        noticeS = "V2A-Zugfeder beginnt einzuziehen";
+      } else if (p < 0.68) {
+        standAngle = 20;
+        const t3 = ease((p - 0.45) / 0.23);
+        extNorm = lerp(1.0, 0, t3);
+        bootOp = 1; bootX = 135; bootY = 228; bootTxt = "Flutsch -> -3!";
+        wippePress = 4 * (1 - t3);
+        pawlPull = 10 * (1 - t3);
+        popOp = 1; popTxt = "FLUTSCH (-3)!"; popX = 165; popY = 265;
+        badgeTxt = "EINZUG AUF -3"; badgeCls = "badge badge-move";
+        noticeT = "Zugfeder zieht Teleskop auf -3 zurück";
+        noticeS = "Luft/Wasser entweicht über Ablaufloch";
+      } else {
+        const t4 = ease((p - 0.68) / 0.32);
+        standAngle = lerp(20, -80, t4);
+        extNorm = 0;
+        bootOp = 1 - t4; bootX = lerp(135, 290, t4); bootY = lerp(228, 200, t4);
+        badgeTxt = "EINGEKLAPPT (-3)"; badgeCls = "badge badge-safe";
+        noticeT = "Fahrposition (-3) erreicht";
+        noticeS = "Volle Bodenfreiheit & Schmutzschutz";
+      }
+    }
+
+    const sceneExt = extNorm * 60;
+    standGroup.setAttribute("transform", `translate(240, 160) rotate(${standAngle.toFixed(1)})`);
+    innerBarGroup.setAttribute("transform", `translate(0, ${sceneExt.toFixed(1)})`);
+    drawBellows(sceneBellowsL, sceneBellowsR, -10, 10, 92, 116 + sceneExt, 4, 4);
+    sceneWippe.setAttribute("transform", `translate(${wippePress.toFixed(1)}, 0)`);
+
+    bootGroup.setAttribute("opacity", bootOp.toFixed(2));
+    bootGroup.setAttribute("transform", `translate(${bootX.toFixed(1)}, ${bootY.toFixed(1)})`);
+    bootLabel.textContent = bootTxt;
+
+    loadArrow.setAttribute("opacity", loadOp.toFixed(2));
+    comicPop.setAttribute("opacity", popOp.toFixed(2));
+    comicPop.setAttribute("transform", `translate(${popX}, ${popY})`);
+    comicPopText.textContent = popTxt;
+
+    miniBike.setAttribute("transform", `translate(64, 86) rotate(${bikeLean.toFixed(1)})`);
+    leanText.textContent = (bikeLean < -2) ? `Neigung: ${bikeLean.toFixed(0)}° (Optimal)` : `Aufrecht (0°)`;
+
+    // Röntgenblick
+    const mechExt = extNorm * 84; // 0..84 px (6 Stufen à 14 px)
+    mechInnerGroup.setAttribute("transform", `translate(0, ${mechExt.toFixed(1)})`);
+    drawSpring(mechExt);
+    const belBot = 213 + mechExt;
+    drawBellows(mechBellowsL, mechBellowsR, 174, 226, 195, belBot, 4, 7);
+    bellowsDrain.setAttribute("cy", (belBot - 4).toFixed(1));
+    mechPawl.setAttribute("transform", `translate(${(-pawlPull).toFixed(1)}, 0)`);
+    mechWippe.setAttribute("transform", `translate(${(wippePress).toFixed(1)}, 0)`);
+
+    const stufeVal = Math.round(-3 + extNorm * 6);
+    stepCounter.textContent = `STUFE: ${stufeVal > 0 ? "+"+stufeVal : stufeVal}`;
+    statusBadge.textContent = badgeTxt;
+    statusBadge.className = badgeCls;
+    lockNoticeTitle.textContent = noticeT;
+    lockNoticeSub.textContent = noticeS;
+  }
+
+  function loop(ts) {
+    if (!lastTs) lastTs = ts;
+    const dt = ts - lastTs;
+    lastTs = ts;
+
+    if (isPlaying) {
+      sceneTime += dt;
+      if (sceneTime >= scenes[currentScene].duration) {
+        sceneTime = 0;
+        currentScene = (currentScene + 1) % scenes.length;
+        updateUI(currentScene);
+      }
+    }
+    const p = sceneTime / scenes[currentScene].duration;
+    renderFrame(currentScene, p);
+    requestAnimationFrame(loop);
+  }
+
+  function selectScene(idx) {
+    currentScene = idx;
+    sceneTime = 0;
+    updateUI(idx);
+    if (!isPlaying) renderFrame(idx, 0.85);
+  }
+
+  function togglePlay() {
+    isPlaying = !isPlaying;
+    const btn = document.getElementById("btnPlay");
+    btn.textContent = isPlaying ? "⏸ Pause" : "▶ Weiter";
+    btn.classList.toggle("paused", !isPlaying);
+  }
+
+  updateUI(0);
+  requestAnimationFrame(loop);
+</script>
+</body>
+</html>

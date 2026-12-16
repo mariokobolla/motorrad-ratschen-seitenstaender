@@ -1,0 +1,358 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" width="1200" height="850" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+
+  <!-- Hintergrund & Zeichenrahmen -->
+  <rect x="0" y="0" width="1200" height="850" fill="#ffffff"/>
+  <rect x="15" y="15" width="1170" height="820" fill="none" stroke="#0f172a" stroke-width="2"/>
+
+  <!-- Trennlinien -->
+  <line x1="420" y1="15" x2="420" y2="835" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="835" y1="15" x2="835" y2="835" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="420" y1="435" x2="835" y2="435" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- =================================================================== -->
+  <!-- BEREICH A (LINKS): KÄRCHER- & KETTENFETT-FESTE KONSTRUKTION         -->
+  <!-- =================================================================== -->
+  <text x="35" y="45" font-size="16" font-weight="bold" fill="#0f172a">ANSICHT A: SCHNITT (KÄRCHER- &amp; SCHMUTZFEST)</text>
+  <text x="35" y="65" font-size="12" fill="#475569">CR/TPU-Faltenbalg | Feste Fußplatte | Flache Wippe mit Gummikappe</text>
+
+  <!-- Fahrtrichtung Hinweis -->
+  <text x="275" y="92" font-size="10.5" font-weight="bold" fill="#475569">FAHRTRICHTUNG VORNE ▶</text>
+
+  <!-- Mittellinie -->
+  <line x1="175" y1="80" x2="175" y2="700" stroke="#2563eb" stroke-width="1" stroke-dasharray="12,4,2,4"/>
+
+  <!-- Gabelkopf oben -->
+  <path d="M 150 90 L 200 90 L 200 135 L 150 135 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="175" cy="110" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="143" cy="110" r="4" fill="#dc2626" stroke="#0f172a" stroke-width="1"/>
+
+  <!-- Außenrohr (35x35 mm Edelstahl) -->
+  <rect x="145" y="135" width="12" height="315" fill="url(#hatch)" stroke="#0f172a" stroke-width="2"/>
+  <rect x="193" y="135" width="12" height="218" fill="url(#hatch)" stroke="#0f172a" stroke-width="2"/>
+  <rect x="193" y="369" width="12" height="81" fill="url(#hatch)" stroke="#0f172a" stroke-width="2"/>
+  <!-- Deckel innen oben + Gummipuffer -->
+  <rect x="157" y="135" width="36" height="10" fill="#94a3b8" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="157" y="145" width="36" height="8" fill="#1e293b"/>
+
+  <!-- Innenrohr (in Stellung -3 ganz oben: Y = 195..610) -->
+  <rect x="159" y="195" width="32" height="415" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <!-- Zentralbohrung + Ablaufbohrung bis unten (für Spritzwasser/Kondenswasser) -->
+  <rect x="166" y="195" width="18" height="160" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="175" y1="355" x2="175" y2="610" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4,3"/>
+
+  <!-- Innere ZUGFEDER (Edelstahl 1.4310) -->
+  <circle cx="175" cy="145" r="3" fill="#0f172a"/>
+  <path d="M 175 145 L 175 160 L 168 168 L 182 178 L 168 188 L 182 198 L 168 208 L 182 218 L 168 228 L 182 238 L 168 248 L 182 258 L 175 266 L 175 290"
+        fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+  <circle cx="175" cy="290" r="3.5" fill="#2563eb" stroke="#0f172a" stroke-width="1"/>
+
+  <!-- 7 SÄGEZÄHNE (7° Hinterschnitt) -->
+  <g stroke="#0f172a" stroke-width="1.3" fill="#cbd5e1">
+    <path d="M 191 235 L 177 237 L 191 248 Z"/> <!-- +3 -->
+    <path d="M 191 255 L 177 257 L 191 268 Z"/> <!-- +2 -->
+    <path d="M 191 275 L 177 277 L 191 288 Z"/> <!-- +1 -->
+    <path d="M 191 295 L 177 297 L 191 308 Z"/> <!--  0 -->
+    <path d="M 191 315 L 177 317 L 191 328 Z"/> <!-- -1 -->
+    <path d="M 191 335 L 177 337 L 191 348 Z"/> <!-- -2 -->
+    <path d="M 191 355 L 177 357 L 191 368 Z" fill="#fee2e2"/> <!-- -3 (aktiv) -->
+  </g>
+
+  <g font-size="9.5" font-weight="bold" fill="#334155" text-anchor="end">
+    <text x="174" y="244">+3</text>
+    <text x="174" y="264">+2</text>
+    <text x="174" y="284">+1</text>
+    <text x="174" y="304">0</text>
+    <text x="174" y="324">-1</text>
+    <text x="174" y="344">-2</text>
+    <text x="174" y="364" fill="#dc2626">-3</text>
+  </g>
+
+  <!-- FLACHE SPERR- & WIPPEN-TASCHE + GUMMIKAPPE + 3mm SCHUTZKRAGEN -->
+  <rect x="205" y="330" width="18" height="62" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8"/>
+  <!-- Blattfeder -->
+  <path d="M 218 334 Q 223 345 216 356" fill="none" stroke="#334155" stroke-width="2.2"/>
+  <!-- Kurzer Quer-Sperrriegel -->
+  <rect x="179" y="357" width="40" height="8" rx="1" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+  <!-- Kontur-Fersenwippe -->
+  <path d="M 219 352 L 228 352 L 228 420 L 221 420 L 221 372 L 219 372 Z" fill="#f59e0b" stroke="#0f172a" stroke-width="1.7"/>
+  <circle cx="222" cy="370" r="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+  <!-- Gummimanschette & Schutzkragen (als dünne schwarze Kontur um Wippe) -->
+  <path d="M 218 349 L 231 349 L 231 423 L 218 423" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="4,2"/>
+  <!-- Fersen-Druckpfeil -->
+  <line x1="262" y1="404" x2="233" y2="404" stroke="#d97706" stroke-width="2.5" marker-end="url(#arrow-amber)"/>
+
+  <!-- Bemaßung Überstand -->
+  <line x1="205" y1="436" x2="231" y2="436" stroke="#b45309" stroke-width="1.5"/>
+  <text x="236" y="440" font-size="10.5" font-weight="bold" fill="#b45309">ca. 12–14 mm flach</text>
+
+  <!-- Trockenlauf-Gleitbuchse -->
+  <rect x="145" y="438" width="14" height="12" fill="#d97706" stroke="#0f172a" stroke-width="1.2"/>
+  <rect x="191" y="438" width="14" height="12" fill="#d97706" stroke="#0f172a" stroke-width="1.2"/>
+
+  <!-- CR/TPU-FALTENBALG ("Ziehharmonika") über dem Teleskopspalt (Y = 450..532) -->
+  <!-- Obere & untere Edelstahlschelle -->
+  <rect x="143" y="448" width="64" height="5" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+  <!-- Falten links & rechts -->
+  <path d="M 145 453 L 136 462 L 146 471 L 136 480 L 146 489 L 136 498 L 146 507 L 136 516 L 156 525"
+        fill="none" stroke="#1e293b" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M 205 453 L 214 462 L 204 471 L 214 480 L 204 489 L 214 498 L 204 507 L 214 516 L 194 525"
+        fill="none" stroke="#1e293b" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Falten-Verbindungslinien angedeutet -->
+  <g stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="3,3">
+    <line x1="146" y1="471" x2="204" y2="471"/>
+    <line x1="146" y1="489" x2="204" y2="489"/>
+    <line x1="146" y1="507" x2="204" y2="507"/>
+  </g>
+  <!-- Untere Schelle -->
+  <rect x="155" y="523" width="40" height="5" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+  <!-- Ablauf- & Luftloch unten am Balg -->
+  <circle cx="151" cy="517" r="2.8" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+
+  <!-- TRITT-BÜGEL für den linken Stiefel -->
+  <path d="M 191 572 L 236 572 L 236 584 L 191 584 Z" fill="#2563eb" stroke="#0f172a" stroke-width="1.8"/>
+  <line x1="220" y1="538" x2="220" y2="566" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- FESTE, LEICHT BALLIGE FUSSPLATTE (KEIN GELENK!) bei Y = 610 -->
+  <path d="M 128 610 L 222 610 L 224 622 Q 175 630 126 622 Z" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+  <!-- Ablaufbohrung unten in Platte -->
+  <line x1="175" y1="610" x2="175" y2="626" stroke="#ffffff" stroke-width="2.2"/>
+  <line x1="110" y1="636" x2="240" y2="622" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,3"/>
+
+  <!-- Führungslinien & Legende links/rechts in Ansicht A -->
+  <g font-size="11.5" fill="#1e293b">
+    <line x1="139" y1="110" x2="95" y2="110" stroke="#64748b" stroke-width="1"/>
+    <text x="90" y="106" text-anchor="end">Schalter-</text>
+    <text x="90" y="120" text-anchor="end">Mitnehmer</text>
+
+    <line x1="157" y1="149" x2="95" y2="149" stroke="#64748b" stroke-width="1"/>
+    <text x="90" y="146" text-anchor="end" font-weight="bold">Gummipuffer</text>
+    <text x="90" y="159" text-anchor="end" font-size="10.5" fill="#475569">(Endanschlag -3)</text>
+
+    <line x1="168" y1="210" x2="95" y2="210" stroke="#64748b" stroke-width="1"/>
+    <text x="90" y="207" text-anchor="end" font-weight="bold" fill="#2563eb">Zugfeder (V2A)</text>
+    <text x="90" y="220" text-anchor="end" font-size="10.5" fill="#475569">(~30–40 N auf -3)</text>
+
+    <line x1="145" y1="412" x2="105" y2="412" stroke="#64748b" stroke-width="1"/>
+    <text x="100" y="408" text-anchor="end" font-weight="bold">Außenrohr</text>
+    <text x="100" y="422" text-anchor="end" font-size="10.5" fill="#475569">(Vierkant 35x35)</text>
+
+    <line x1="145" y1="444" x2="105" y2="444" stroke="#64748b" stroke-width="1"/>
+    <text x="100" y="446" text-anchor="end">Trocken-Buchse</text>
+    <text x="100" y="459" text-anchor="end" font-size="10.5" fill="#475569">(igus, fettfrei!)</text>
+
+    <line x1="138" y1="485" x2="105" y2="485" stroke="#64748b" stroke-width="1"/>
+    <text x="100" y="483" text-anchor="end" font-weight="bold">CR/TPU-Balg</text>
+    <text x="100" y="497" text-anchor="end" font-size="10.5" fill="#475569">(Kettenfett-Schutz)</text>
+
+    <line x1="148" y1="517" x2="105" y2="526" stroke="#dc2626" stroke-width="1"/>
+    <text x="100" y="524" text-anchor="end" fill="#dc2626" font-weight="bold">Ablauf-/Luftloch</text>
+    <text x="100" y="537" text-anchor="end" font-size="10" fill="#475569">(Hochdruckreiniger)</text>
+
+    <line x1="159" y1="566" x2="105" y2="566" stroke="#64748b" stroke-width="1"/>
+    <text x="100" y="564" text-anchor="end" font-weight="bold">Innenrohr</text>
+    <text x="100" y="578" text-anchor="end" font-size="10.5" fill="#475569">(Vierkant 25x25)</text>
+
+    <!-- Rechts -->
+    <line x1="191" y1="278" x2="258" y2="278" stroke="#64748b" stroke-width="1"/>
+    <text x="262" y="275" font-weight="bold">7°–10°-Hinterschnitt</text>
+    <text x="262" y="289" font-size="10.5" fill="#475569">(Ziel; am Muster prüfen)</text>
+
+    <line x1="215" y1="345" x2="258" y2="325" stroke="#64748b" stroke-width="1"/>
+    <text x="262" y="322" font-weight="bold" fill="#dc2626">Kurzer Quer-Riegel</text>
+    <text x="262" y="335" font-size="10.5" fill="#475569">(5 mm Stahl + Blattfeder)</text>
+
+    <text x="268" y="394" font-weight="bold" fill="#b45309">Wippe + Gummikappe</text>
+    <text x="268" y="408" font-size="10.5" fill="#475569">(+ 3 mm Schutzkragen)</text>
+
+    <line x1="236" y1="578" x2="258" y2="578" stroke="#64748b" stroke-width="1"/>
+    <text x="262" y="575" font-weight="bold" fill="#2563eb">Stiefel-Trittbügel</text>
+    <text x="262" y="589" font-size="10.5" fill="#475569">(nach unten treten = +)</text>
+
+    <line x1="224" y1="618" x2="255" y2="618" stroke="#64748b" stroke-width="1"/>
+    <text x="258" y="616" font-weight="bold">Feste Fußplatte (ballig)</text>
+    <text x="258" y="630" font-size="10.5" fill="#475569">robust, kein Schmutz-Gelenk</text>
+  </g>
+
+  <!-- Bemaßung Verstellweg links -->
+  <line x1="126" y1="236" x2="126" y2="356" stroke="#dc2626" stroke-width="1.5" marker-start="url(#arrow-red)" marker-end="url(#arrow-red)"/>
+  <line x1="126" y1="236" x2="174" y2="236" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <line x1="126" y1="356" x2="174" y2="356" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <text x="118" y="292" font-size="10.5" fill="#dc2626" font-weight="bold" text-anchor="end">6x 15 mm</text>
+  <text x="118" y="306" font-size="10.5" fill="#dc2626" text-anchor="end">= 90 mm Hub</text>
+  <text x="118" y="320" font-size="10" fill="#475569" text-anchor="end">(±45 mm)</text>
+
+  <!-- Hinweisbox unter Ansicht A -->
+  <rect x="35" y="685" width="365" height="122" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="50" y="707" font-size="12" font-weight="bold" fill="#0f172a">Schutz vor Kettenfett &amp; Hochdruckreiniger:</text>
+  <text x="50" y="726" font-size="11" fill="#334155">1. CR/TPU-Balg soll Verzahnung &amp; Gleitbuchse schützen.</text>
+  <text x="50" y="743" font-size="11" fill="#334155">2. Trockenlauf-Buchsen (kein Fett = kein Staub-Schleifpaste).</text>
+  <text x="50" y="760" font-size="11" fill="#334155">3. Ablauflöcher: Wasserablauf und Frostverhalten prüfen.</text>
+  <text x="50" y="777" font-size="11" fill="#334155">4. Feste, abgerundete Fußplatte statt anfälligem Gelenk.</text>
+  <text x="50" y="794" font-size="11" fill="#334155">5. Gummimanschette schützt Wippe &amp; Sperrriegel-Tasche.</text>
+
+  <!-- =================================================================== -->
+  <!-- BEREICH B (MITTE OBEN): VERSTELLBEREICH & EINSATZFÄLLE              -->
+  <!-- =================================================================== -->
+  <text x="440" y="45" font-size="16" font-weight="bold" fill="#0f172a">ANSICHT B: VERSTELLBEREICH (±3 STUFEN)</text>
+  <text x="440" y="65" font-size="12" fill="#475569">Start bei "-3" | Mit Stiefel bis Boden drücken | Ferse klappt ein</text>
+
+  <!-- Fall 1: -3 -->
+  <g transform="translate(490, 100)">
+    <text x="0" y="0" font-size="13" font-weight="bold" fill="#2563eb" text-anchor="middle">STUFE -3 (START)</text>
+    <text x="0" y="16" font-size="11" fill="#475569" text-anchor="middle">Boden links zu hoch</text>
+    <line x1="-50" y1="245" x2="50" y2="275" stroke="#64748b" stroke-width="2.5"/>
+    <rect x="-12" y="60" width="24" height="125" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+    <rect x="-8" y="185" width="16" height="55" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+    <path d="M -22 240 L 22 240 L 22 248 Q 0 253 -22 248 Z" fill="#334155"/>
+    <text x="0" y="294" font-size="10.5" fill="#2563eb" font-weight="bold" text-anchor="middle">Ausklappen, fertig!</text>
+    <text x="0" y="308" font-size="10.5" fill="#1e293b" text-anchor="middle">Kein Treten nötig</text>
+  </g>
+
+  <!-- Fall 2: 0 -->
+  <g transform="translate(628, 100)">
+    <text x="0" y="0" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">STUFE 0 (STANDARD)</text>
+    <text x="0" y="16" font-size="11" fill="#475569" text-anchor="middle">Ebener Untergrund</text>
+    <line x1="-50" y1="285" x2="50" y2="285" stroke="#64748b" stroke-width="2.5"/>
+    <rect x="-12" y="60" width="24" height="125" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+    <rect x="-8" y="185" width="16" height="90" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+    <path d="M -22 275 L 22 275 L 22 283 Q 0 288 -22 283 Z" fill="#334155"/>
+    <line x1="25" y1="205" x2="25" y2="260" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+    <text x="0" y="308" font-size="10.5" fill="#0f172a" font-weight="bold" text-anchor="middle">45 mm runtertreten</text>
+    <text x="0" y="322" font-size="10" fill="#475569" text-anchor="middle">(Originallänge)</text>
+  </g>
+
+  <!-- Fall 3: +3 -->
+  <g transform="translate(766, 100)">
+    <text x="0" y="0" font-size="13" font-weight="bold" fill="#dc2626" text-anchor="middle">STUFE +3 (+45 mm)</text>
+    <text x="0" y="16" font-size="11" fill="#475569" text-anchor="middle">Boden links zu tief</text>
+    <line x1="-50" y1="325" x2="50" y2="295" stroke="#64748b" stroke-width="2.5"/>
+    <rect x="-12" y="60" width="24" height="125" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+    <rect x="-8" y="185" width="16" height="120" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+    <path d="M -22 305 L 22 305 L 22 313 Q 0 318 -22 313 Z" fill="#334155"/>
+    <line x1="25" y1="215" x2="25" y2="295" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+    <text x="0" y="338" font-size="10.5" fill="#dc2626" font-weight="bold" text-anchor="middle">Bis Boden drücken</text>
+    <text x="0" y="352" font-size="10" fill="#475569" text-anchor="middle">(Auflage prüfen)</text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- BEREICH C (MITTE UNTEN): AUSFAHREN & FLACHE EINKLAPP-WIPPE          -->
+  <!-- =================================================================== -->
+  <text x="440" y="465" font-size="16" font-weight="bold" fill="#0f172a">ANSICHT C: PARKEN &amp; EINKLAPP-ABLAUF</text>
+
+  <!-- Linker Kasten: Ausfahren per Stiefel -->
+  <rect x="440" y="485" width="180" height="325" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="530" y="510" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">1. Parken (nach unten)</text>
+  <rect x="505" y="535" width="16" height="75" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="521" y="575" width="32" height="10" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+  <path d="M 555 545 L 526 565 L 526 575 L 570 575 L 580 555 Z" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="538" y1="590" x2="538" y2="620" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+  <line x1="470" y1="625" x2="590" y2="625" stroke="#64748b" stroke-width="2"/>
+
+  <text x="530" y="650" font-size="11" fill="#1e293b" text-anchor="middle">1. Kurzen Ständer (-3) von</text>
+  <text x="530" y="665" font-size="11" fill="#1e293b" text-anchor="middle">    hinten bis Anschlag klappen</text>
+  <text x="530" y="688" font-size="11" fill="#1e293b" text-anchor="middle">2. Auf blauen Trittbügel</text>
+  <text x="530" y="703" font-size="11" fill="#1e293b" text-anchor="middle">    bis Bodenkontakt drücken</text>
+  <text x="530" y="726" font-size="11" font-weight="bold" fill="#2563eb" text-anchor="middle">→ 7°–10°: Auslegungsziel</text>
+  <text x="530" y="742" font-size="11" font-weight="bold" fill="#2563eb" text-anchor="middle">    Rastung am Muster prüfen</text>
+  <text x="530" y="772" font-size="10.5" fill="#475569" text-anchor="middle">Faltenbalg soll schützen;</text>
+  <text x="530" y="786" font-size="10.5" fill="#475569" text-anchor="middle">Dichtwirkung prüfen.</text>
+
+  <!-- Rechter Kasten: Einklappen per flacher Fersen-Wippe -->
+  <rect x="635" y="485" width="180" height="325" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="725" y="510" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">2. Losfahren (Fersen-Wippe)</text>
+  <rect x="700" y="535" width="22" height="80" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
+  <!-- Flache U-Wippe vorne + Gummikappe -->
+  <rect x="722" y="555" width="5" height="34" fill="#f59e0b" stroke="#0f172a" stroke-width="1.4"/>
+  <!-- Stiefelferse von rechts -->
+  <path d="M 745 552 L 730 560 L 730 588 L 765 588 L 775 562 Z" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="760" y1="572" x2="729" y2="572" stroke="#d97706" stroke-width="2.5" marker-end="url(#arrow-amber)"/>
+  <line x1="711" y1="612" x2="711" y2="560" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+
+  <text x="725" y="642" font-size="11" fill="#1e293b" text-anchor="middle">1. Bike aufrichten (0 kg Last!)</text>
+  <text x="725" y="662" font-size="11" fill="#1e293b" text-anchor="middle">2. Ferse drückt flache Wippe</text>
+  <text x="725" y="677" font-size="11" fill="#1e293b" text-anchor="middle">    4 mm bündig ans Rohr</text>
+  <text x="725" y="698" font-size="11" font-weight="bold" fill="#2563eb" text-anchor="middle">3. Wippe halten bis Einzug</text>
+  <text x="725" y="714" font-size="11" font-weight="bold" fill="#2563eb" text-anchor="middle">    auf "-3"; Rastung prüfen.</text>
+  <text x="725" y="736" font-size="11" fill="#1e293b" text-anchor="middle">4. Danach Ständer vollständig</text>
+  <text x="725" y="751" font-size="11" fill="#1e293b" text-anchor="middle">    nach hinten hochklappen.</text>
+  <text x="725" y="778" font-size="11" font-weight="bold" fill="#16a34a" text-anchor="middle">→ Funktion am Muster prüfen</text>
+
+  <!-- =================================================================== -->
+  <!-- BEREICH D (RECHTS): FAHRZEUGDATEN & WERKSTATT-SPEZIFIKATION         -->
+  <!-- =================================================================== -->
+  <text x="855" y="45" font-size="16" font-weight="bold" fill="#0f172a">SPEZIFIKATION &amp; FAHRZEUGE</text>
+
+  <!-- Fahrzeug 1 -->
+  <rect x="855" y="65" width="310" height="145" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="870" y="90" font-size="13.5" font-weight="bold" fill="#0f172a">1. Honda CRF1100L (Typ SD09, Bj. 2020)</text>
+  <text x="870" y="112" font-size="11.5" fill="#334155">• Africa Twin Adventure Sports (~240-250 kg)</text>
+  <text x="870" y="132" font-size="11.5" fill="#334155">• Auslegungslast Ständer: min. 600 kg statisch</text>
+  <text x="870" y="152" font-size="11.5" fill="#334155">• Original-Seitenständerschalter übernehmen</text>
+  <text x="870" y="172" font-size="11.5" fill="#334155">• Prüfmaß: Freigang Hauptständer &amp; Schwinge</text>
+  <text x="870" y="192" font-size="11.5" fill="#334155">• Doppel-Zugfeder nach Original-Vorbild</text>
+
+  <!-- Fahrzeug 2 -->
+  <rect x="855" y="225" width="310" height="145" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="870" y="250" font-size="13.5" font-weight="bold" fill="#0f172a">2. Honda NC750X (Typ RH09, Bj. 2024)</text>
+  <text x="870" y="272" font-size="11.5" fill="#334155">• Reise-Allrounder (~214-224 kg)</text>
+  <text x="870" y="292" font-size="11.5" fill="#334155">• Auslegungslast Ständer: min. 500 kg statisch</text>
+  <text x="870" y="312" font-size="11.5" fill="#334155">• Original-Seitenständerschalter übernehmen</text>
+  <text x="870" y="332" font-size="11.5" fill="#334155">• Prüfmaß: Schräglagenfreiheit &amp; Auspuff</text>
+  <text x="870" y="352" font-size="11.5" fill="#475569" font-style="italic">(Hinweis: Typcode RH09 prüfen: NC750X)</text>
+
+  <!-- Werkstoff & Bauvorgaben -->
+  <rect x="855" y="385" width="310" height="255" rx="5" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="870" y="410" font-size="13.5" font-weight="bold" fill="#92400e">FERTIGUNGS- &amp; TÜV-ECKDATEN</text>
+  <text x="870" y="434" font-size="11.5" fill="#1e293b">• Bauhöhe Mechanik: Flache Tasche (~12–14 mm)</text>
+  <text x="870" y="455" font-size="11.5" fill="#1e293b">• Schmutzschutz: CR/TPU-Balg + Wippen-Kappe</text>
+  <text x="870" y="476" font-size="11.5" fill="#1e293b">• Hochdruckschutz und Ablauf am Muster prüfen</text>
+  <text x="870" y="497" font-size="11.5" fill="#1e293b">• Gleitlager: igus Trockenlauf (fettfrei, kein Staub!)</text>
+  <text x="870" y="518" font-size="11.5" fill="#1e293b">• Ziel: 7°–10°-Hinterschnitt (am Muster prüfen)</text>
+  <text x="870" y="539" font-size="11.5" fill="#1e293b">• Zugfeder: Edelstahl 1.4310 (~30–40 N auf "-3")</text>
+  <text x="870" y="560" font-size="11.5" fill="#1e293b">• Rohre: Edelstahl 1.4301 (korrosionsfrei)</text>
+  <text x="870" y="581" font-size="11.5" fill="#1e293b">• Fuß: Feste, leicht ballige Platte (kein Gelenk!)</text>
+  <text x="870" y="602" font-size="11.5" fill="#1e293b">• Zulassung: TÜV-Einzelabnahme (§ 21 StVZO)</text>
+  <text x="870" y="623" font-size="11.5" fill="#dc2626" font-weight="bold">• Ziel: Keep-it-simple &amp; fernreisetauglich</text>
+
+  <!-- DIN-ähnliches Schriftfeld unten rechts -->
+  <rect x="855" y="660" width="310" height="155" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <line x1="855" y1="705" x2="1165" y2="705" stroke="#0f172a" stroke-width="1"/>
+  <line x1="855" y1="745" x2="1165" y2="745" stroke="#0f172a" stroke-width="1"/>
+  <line x1="855" y1="780" x2="1165" y2="780" stroke="#0f172a" stroke-width="1"/>
+  <line x1="1010" y1="705" x2="1010" y2="815" stroke="#0f172a" stroke-width="1"/>
+
+  <text x="865" y="680" font-size="10" fill="#64748b">BENENNUNG / PROJEKT</text>
+  <text x="865" y="697" font-size="12.5" font-weight="bold" fill="#0f172a">Ratschen-Seitenständer (±3 Stufen)</text>
+
+  <text x="865" y="720" font-size="10" fill="#64748b">BAUART</text>
+  <text x="865" y="737" font-size="11" fill="#0f172a">Flach-Ratsche + Faltenbalg</text>
+  <text x="1020" y="720" font-size="10" fill="#64748b">MASSSTAB</text>
+  <text x="1020" y="737" font-size="11" fill="#0f172a">Prinzipzeichnung</text>
+
+  <text x="865" y="760" font-size="10" fill="#64748b">ZIEL-FAHRZEUGE</text>
+  <text x="865" y="773" font-size="11" fill="#0f172a">CRF1100 (SD09) / RH09</text>
+  <text x="1020" y="760" font-size="10" fill="#64748b">DATUM</text>
+  <text x="1020" y="773" font-size="11" fill="#0f172a">12 / 2026</text>
+
+  <text x="865" y="795" font-size="10" fill="#64748b">STATUS</text>
+  <text x="865" y="809" font-size="11" font-weight="bold" fill="#2563eb">Anfrage Sonderumbau</text>
+  <text x="1020" y="795" font-size="10" fill="#64748b">BLATT</text>
+  <text x="1020" y="809" font-size="11" fill="#0f172a">1 / 1</text>
+</svg>

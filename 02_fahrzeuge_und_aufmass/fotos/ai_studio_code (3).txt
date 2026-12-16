@@ -1,0 +1,324 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" width="1200" height="850" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <!-- Pfeilspitzen für Bemaßung und Kräfte -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <!-- Schraffur für Schnittflächen -->
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+
+  <!-- Hintergrund & Zeichenrahmen -->
+  <rect x="0" y="0" width="1200" height="850" fill="#ffffff"/>
+  <rect x="15" y="15" width="1170" height="820" fill="none" stroke="#0f172a" stroke-width="2"/>
+
+  <!-- Trennlinien für die 3 Bereiche -->
+  <line x1="420" y1="15" x2="420" y2="835" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="835" y1="15" x2="835" y2="835" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="420" y1="435" x2="835" y2="435" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- =================================================================== -->
+  <!-- BEREICH A (LINKS): SCHNITTZEICHNUNG TELESKOP (WEG B: STELLUNG "-3") -->
+  <!-- =================================================================== -->
+  <text x="35" y="45" font-size="16" font-weight="bold" fill="#0f172a">ANSICHT A: SCHNITTZEICHNUNG (GRUNDSTELLUNG "-3")</text>
+  <text x="35" y="65" font-size="12" fill="#475569">Ausklapp- &amp; Fahrstellung (-45 mm) | Reset bis oberer Endanschlag</text>
+
+  <!-- Mittellinie -->
+  <line x1="175" y1="80" x2="175" y2="700" stroke="#2563eb" stroke-width="1" stroke-dasharray="12,4,2,4"/>
+
+  <!-- Gabelkopf oben (Rahmenaufnahme) -->
+  <path d="M 150 90 L 200 90 L 200 135 L 150 135 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="175" cy="110" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <!-- Mitnehmer für Seitenständerschalter -->
+  <circle cx="143" cy="110" r="4" fill="#dc2626" stroke="#0f172a" stroke-width="1"/>
+  <!-- Rückstellnocke -->
+  <path d="M 200 100 L 214 108 L 214 122 L 200 125 Z" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+
+  <!-- Außenrohr (Schnittdarstellung mit Schraffur) -->
+  <rect x="145" y="135" width="12" height="315" fill="url(#hatch)" stroke="#0f172a" stroke-width="2"/>
+  <rect x="193" y="135" width="12" height="205" fill="url(#hatch)" stroke="#0f172a" stroke-width="2"/>
+  <rect x="193" y="380" width="12" height="70" fill="url(#hatch)" stroke="#0f172a" stroke-width="2"/>
+  <!-- Deckel innen oben + Gummipuffer (Endanschlag für -3) -->
+  <rect x="157" y="135" width="36" height="10" fill="#94a3b8" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="157" y="145" width="36" height="8" fill="#1e293b"/>
+
+  <!-- Interne Druckfeder (in Stellung -3 vorgespannt zusammengedrückt) -->
+  <path d="M 163 153 L 187 160 L 163 167 L 187 174 L 163 181 L 187 188 L 163 195"
+        fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- Innenrohr (in Stellung -3 maximal eingefahren: Y = 195..610) -->
+  <rect x="159" y="195" width="32" height="415" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <!-- Federteller auf Innenrohr -->
+  <rect x="158" y="195" width="34" height="8" fill="#64748b" stroke="#0f172a" stroke-width="1.5"/>
+
+  <!-- 7 Rasterkerben (+3 oben bis -3 unten), Abstand je 20 px = 15 mm in Realität -->
+  <!-- In Stellung -3 liegt das unterste Loch (-3) auf Höhe des Sperrbolzens (Y = 360) -->
+  <g stroke="#0f172a" stroke-width="1.5" fill="#cbd5e1">
+    <rect x="176" y="234" width="15" height="12" rx="2"/> <!-- +3 -->
+    <rect x="176" y="254" width="15" height="12" rx="2"/> <!-- +2 -->
+    <rect x="176" y="274" width="15" height="12" rx="2"/> <!-- +1 -->
+    <rect x="176" y="294" width="15" height="12" rx="2"/> <!--  0 (Originallänge) -->
+    <rect x="176" y="314" width="15" height="12" rx="2"/> <!-- -1 -->
+    <rect x="176" y="334" width="15" height="12" rx="2"/> <!-- -2 -->
+    <rect x="176" y="354" width="15" height="12" rx="2" fill="#fee2e2"/> <!-- -3 (aktiv) -->
+  </g>
+
+  <!-- Beschriftung der Stufen -->
+  <g font-size="10" font-weight="bold" fill="#334155" text-anchor="end">
+    <text x="172" y="244">+3</text>
+    <text x="172" y="264">+2</text>
+    <text x="172" y="284">+1</text>
+    <text x="172" y="304">0</text>
+    <text x="172" y="324">-1</text>
+    <text x="172" y="344">-2</text>
+    <text x="172" y="364" fill="#dc2626">-3</text>
+  </g>
+
+  <!-- Sperrbolzen-Gehäuse rechts am Außenrohr (Y = 336..384) -->
+  <rect x="205" y="336" width="82" height="48" rx="3" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+  <!-- Gehärteter Sperrbolzen (eingerastet in "-3") -->
+  <path d="M 178 355 L 252 355 L 252 365 L 178 365 Z" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+  <!-- Bolzen-Schließfeder -->
+  <path d="M 252 353 L 259 367 L 266 353 L 273 367 L 280 353" fill="none" stroke="#334155" stroke-width="1.8"/>
+  <!-- Bowdenzug nach rechts/oben -->
+  <path d="M 252 360 L 298 360 C 315 360, 315 340, 315 310 L 315 110" fill="none" stroke="#1e293b" stroke-width="3" stroke-dasharray="6,2"/>
+  <circle cx="298" cy="360" r="3" fill="#0f172a"/>
+
+  <!-- Gleitbuchse & Abstreifring unten am Außenrohr -->
+  <rect x="145" y="438" width="14" height="12" fill="#d97706" stroke="#0f172a" stroke-width="1.2"/>
+  <rect x="191" y="438" width="14" height="12" fill="#d97706" stroke="#0f172a" stroke-width="1.2"/>
+
+  <!-- Gelenkfuß (schwenkbar für Hangneigung) bei Y = 610 -->
+  <rect x="163" y="610" width="24" height="18" rx="3" fill="#94a3b8" stroke="#0f172a" stroke-width="1.8"/>
+  <circle cx="175" cy="619" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+  <path d="M 132 630 L 218 630 L 224 644 L 126 644 Z" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+  <!-- Bodenlinie schräg gestrichelt -->
+  <line x1="110" y1="654" x2="240" y2="640" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,3"/>
+
+  <!-- Führungslinien & Legende links/rechts in Ansicht A -->
+  <g font-size="11.5" fill="#1e293b">
+    <line x1="139" y1="110" x2="95" y2="110" stroke="#64748b" stroke-width="1"/>
+    <text x="90" y="106" text-anchor="end">Schalter-</text>
+    <text x="90" y="120" text-anchor="end">Mitnehmer</text>
+
+    <line x1="157" y1="149" x2="95" y2="149" stroke="#64748b" stroke-width="1"/>
+    <text x="90" y="146" text-anchor="end" font-weight="bold">Gummipuffer</text>
+    <text x="90" y="159" text-anchor="end" font-size="10.5" fill="#475569">(Endanschlag -3)</text>
+
+    <line x1="163" y1="178" x2="95" y2="178" stroke="#64748b" stroke-width="1"/>
+    <text x="90" y="176" text-anchor="end">Druckfeder</text>
+    <text x="90" y="189" text-anchor="end" font-size="10.5" fill="#475569">(~50–80 N zu +3)</text>
+
+    <line x1="145" y1="412" x2="105" y2="412" stroke="#64748b" stroke-width="1"/>
+    <text x="100" y="408" text-anchor="end" font-weight="bold">Außenrohr</text>
+    <text x="100" y="422" text-anchor="end" font-size="10.5" fill="#475569">(Vierkant 35x35)</text>
+
+    <line x1="145" y1="444" x2="105" y2="444" stroke="#64748b" stroke-width="1"/>
+    <text x="100" y="446" text-anchor="end">Gleitbuchse</text>
+    <text x="100" y="460" text-anchor="end" font-size="10.5" fill="#475569">&amp; Abstreifer</text>
+
+    <line x1="159" y1="525" x2="105" y2="525" stroke="#64748b" stroke-width="1"/>
+    <text x="100" y="522" text-anchor="end" font-weight="bold">Innenrohr</text>
+    <text x="100" y="536" text-anchor="end" font-size="10.5" fill="#475569">(Vierkant 25x25)</text>
+
+    <!-- Rechts -->
+    <line x1="214" y1="115" x2="245" y2="115" stroke="#64748b" stroke-width="1"/>
+    <text x="250" y="112" font-weight="bold">Rückstell-Nocke</text>
+    <text x="250" y="126" font-size="10.5" fill="#475569">(Reset bis Endanschlag "-3")</text>
+
+    <text x="325" y="220" font-weight="bold">Bowdenzug</text>
+    <text x="325" y="234" font-size="10.5" fill="#475569">zum Lenkerhebel</text>
+    <line x1="315" y1="224" x2="322" y2="224" stroke="#64748b" stroke-width="1"/>
+
+    <line x1="230" y1="384" x2="255" y2="415" stroke="#64748b" stroke-width="1"/>
+    <text x="258" y="420" font-weight="bold" fill="#dc2626">Sperrbolzen (gehärtet)</text>
+    <text x="258" y="434" font-size="10.5" fill="#475569">eingerastet in Grundstellung "-3"</text>
+
+    <line x1="220" y1="636" x2="250" y2="636" stroke="#64748b" stroke-width="1"/>
+    <text x="255" y="634" font-weight="bold">Gelenk-Aufstandsplatte</text>
+    <text x="255" y="648" font-size="10.5" fill="#475569">passt sich Schräge an</text>
+  </g>
+
+  <!-- Bemaßung Verstellweg links (Y = 240 bis 360) -->
+  <line x1="126" y1="240" x2="126" y2="360" stroke="#dc2626" stroke-width="1.5" marker-start="url(#arrow-red)" marker-end="url(#arrow-red)"/>
+  <line x1="126" y1="240" x2="174" y2="240" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <line x1="126" y1="360" x2="174" y2="360" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <text x="118" y="295" font-size="10.5" fill="#dc2626" font-weight="bold" text-anchor="end">6x 15 mm</text>
+  <text x="118" y="309" font-size="10.5" fill="#dc2626" text-anchor="end">= 90 mm Hub</text>
+  <text x="118" y="323" font-size="10" fill="#475569" text-anchor="end">(±45 mm)</text>
+
+  <!-- Hinweisbox unter Ansicht A -->
+  <rect x="35" y="715" width="360" height="88" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="50" y="737" font-size="12" font-weight="bold" fill="#0f172a">Warum Weg B (Grundstellung "-3") überlegen ist:</text>
+  <text x="50" y="757" font-size="11" fill="#334155">1. Ständer schwenkt bei Kanten/Böschungen links immer</text>
+  <text x="50" y="772" font-size="11" fill="#334155">    frei bis zum sicheren vorderen Endanschlag aus.</text>
+  <text x="50" y="790" font-size="11" fill="#334155">2. Ausfahren per Hebel erfolgt immer eindeutig nach unten.</text>
+
+  <!-- =================================================================== -->
+  <!-- BEREICH B (MITTE OBEN): VERSTELLBEREICH & EINSATZFÄLLE (WEG B)      -->
+  <!-- =================================================================== -->
+  <text x="440" y="45" font-size="16" font-weight="bold" fill="#0f172a">ANSICHT B: VERSTELLBEREICH (WEG B: START BEI "-3")</text>
+  <text x="440" y="65" font-size="12" fill="#475569">Ausklappen immer auf "-3" | Verlängern im Sitzen per Hebel</text>
+
+  <!-- Fall 1: -3 (Grundstellung beim Ausklappen) -->
+  <g transform="translate(490, 100)">
+    <text x="0" y="0" font-size="13" font-weight="bold" fill="#2563eb" text-anchor="middle">STUFE -3 (START)</text>
+    <text x="0" y="16" font-size="11" fill="#475569" text-anchor="middle">Boden links zu hoch</text>
+    <!-- Schräger Boden links hoch -->
+    <line x1="-50" y1="245" x2="50" y2="275" stroke="#64748b" stroke-width="2.5"/>
+    <!-- Außenrohr -->
+    <rect x="-12" y="60" width="24" height="125" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+    <!-- Innenrohr kurz -->
+    <rect x="-8" y="185" width="16" height="55" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+    <rect x="-22" y="240" width="44" height="10" fill="#334155" transform="rotate(16 0 245)"/>
+    <text x="0" y="294" font-size="10.5" fill="#2563eb" font-weight="bold" text-anchor="middle">Kein Hebel nötig!</text>
+    <text x="0" y="308" font-size="10.5" fill="#1e293b" text-anchor="middle">Schwenkt frei nach vorn</text>
+  </g>
+
+  <!-- Fall 2: 0 (Originallänge, durch kurzes Hebelziehen ausgefahren) -->
+  <g transform="translate(628, 100)">
+    <text x="0" y="0" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">STUFE 0 (STANDARD)</text>
+    <text x="0" y="16" font-size="11" fill="#475569" text-anchor="middle">Ebener Untergrund</text>
+    <!-- Ebener Boden -->
+    <line x1="-50" y1="285" x2="50" y2="285" stroke="#64748b" stroke-width="2.5"/>
+    <!-- Außenrohr -->
+    <rect x="-12" y="60" width="24" height="125" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+    <!-- Innenrohr normal -->
+    <rect x="-8" y="185" width="16" height="90" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+    <rect x="-22" y="275" width="44" height="10" fill="#334155"/>
+    <!-- Pfeil nach unten (Ausfahren) -->
+    <line x1="25" y1="205" x2="25" y2="260" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+    <text x="0" y="308" font-size="10.5" fill="#0f172a" font-weight="bold" text-anchor="middle">Originallänge</text>
+    <text x="0" y="322" font-size="10" fill="#475569" text-anchor="middle">(Kurz Hebel ziehen)</text>
+  </g>
+
+  <!-- Fall 3: +3 (+45 mm) -->
+  <g transform="translate(766, 100)">
+    <text x="0" y="0" font-size="13" font-weight="bold" fill="#dc2626" text-anchor="middle">STUFE +3 (+45 mm)</text>
+    <text x="0" y="16" font-size="11" fill="#475569" text-anchor="middle">Boden links zu tief</text>
+    <!-- Schräger Boden links tief -->
+    <line x1="-50" y1="325" x2="50" y2="295" stroke="#64748b" stroke-width="2.5"/>
+    <!-- Außenrohr -->
+    <rect x="-12" y="60" width="24" height="125" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+    <!-- Innenrohr weit ausgefahren -->
+    <rect x="-8" y="185" width="16" height="120" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+    <rect x="-22" y="305" width="44" height="10" fill="#334155" transform="rotate(-16 0 310)"/>
+    <!-- Pfeil nach unten -->
+    <line x1="25" y1="220" x2="25" y2="295" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+    <text x="0" y="338" font-size="10.5" fill="#1e293b" text-anchor="middle">Feder schiebt voll aus</text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- BEREICH C (MITTE UNTEN): BEDIENUNG & RESET AUF "-3"                 -->
+  <!-- =================================================================== -->
+  <text x="440" y="465" font-size="16" font-weight="bold" fill="#0f172a">ANSICHT C: BEDIENUNG &amp; RESET-PRINZIP (WEG B)</text>
+
+  <!-- Linker Kasten: Lenkerhebel -->
+  <rect x="440" y="485" width="180" height="325" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="530" y="510" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">1. Daumenhebel (Lenker)</text>
+  <!-- Lenkerrohr -->
+  <rect x="460" y="545" width="140" height="22" rx="4" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
+  <!-- Griffgummi -->
+  <rect x="460" y="543" width="60" height="26" rx="3" fill="#0f172a"/>
+  <!-- Schelle & Daumenhebel -->
+  <rect x="528" y="541" width="18" height="30" rx="2" fill="#94a3b8" stroke="#0f172a" stroke-width="1.5"/>
+  <path d="M 535 571 L 520 605 L 532 610 L 545 571 Z" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+  <!-- Bowdenzug -->
+  <path d="M 546 556 L 590 556 C 605 556, 605 585, 595 620" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-dasharray="5,2"/>
+  <text x="530" y="642" font-size="11" fill="#1e293b" text-anchor="middle">• Hoher Boden (-3): Kein Zug!</text>
+  <text x="530" y="662" font-size="11" fill="#1e293b" text-anchor="middle">• Sonst: Bike kurz gerade</text>
+  <text x="530" y="682" font-size="11" fill="#1e293b" text-anchor="middle">• Ziehen = Feder schiebt aus</text>
+  <text x="530" y="702" font-size="11" fill="#1e293b" text-anchor="middle">• Loslassen = Verriegelt</text>
+  <text x="530" y="740" font-size="11" font-weight="bold" fill="#2563eb" text-anchor="middle">Hinweis für DCT-Modelle:</text>
+  <text x="530" y="758" font-size="10.5" fill="#475569" text-anchor="middle">Links am Lenker ist viel</text>
+  <text x="530" y="772" font-size="10.5" fill="#475569" text-anchor="middle">Platz (kein Kupplungshebel)</text>
+
+  <!-- Rechter Kasten: Reset auf -3 beim Einklappen -->
+  <rect x="635" y="485" width="180" height="325" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="725" y="510" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">2. Reset auf "-3" (Einklappen)</text>
+  <!-- Drehbolzen & Rahmenplatte -->
+  <path d="M 665 540 L 725 540 L 725 600 L 665 600 Z" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="695" cy="570" r="8" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <!-- Feste Auflauframpe am Rahmen -->
+  <path d="M 725 548 L 745 562 L 725 585 Z" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+  <!-- Ständer hochgeklappt (waagerecht nach rechts) -->
+  <rect x="695" y="558" width="95" height="24" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+  <path d="M 715 595 A 35 35 0 0 0 745 580" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <text x="725" y="642" font-size="11" fill="#1e293b" text-anchor="middle">Beim Hochklappen in die</text>
+  <text x="725" y="658" font-size="11" fill="#1e293b" text-anchor="middle">Fahrposition:</text>
+  <text x="725" y="680" font-size="11" fill="#1e293b" text-anchor="middle">1. Rampe entsperrt kurz</text>
+  <text x="725" y="700" font-size="11" fill="#1e293b" text-anchor="middle">2. Anschlag drückt Rohr auf</text>
+  <text x="725" y="716" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">    Endanschlag "-3" zurück</text>
+  <text x="725" y="746" font-size="11" font-weight="bold" fill="#16a34a" text-anchor="middle">→ Robust ohne Feinjustage</text>
+  <text x="725" y="762" font-size="11" font-weight="bold" fill="#16a34a" text-anchor="middle">&amp; max. Schräglagenfreiheit!</text>
+
+  <!-- =================================================================== -->
+  <!-- BEREICH D (RECHTS): FAHRZEUGDATEN & WERKSTATT-SPEZIFIKATION         -->
+  <!-- =================================================================== -->
+  <text x="855" y="45" font-size="16" font-weight="bold" fill="#0f172a">SPEZIFIKATION &amp; FAHRZEUGE</text>
+
+  <!-- Fahrzeug 1 -->
+  <rect x="855" y="65" width="310" height="145" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="870" y="90" font-size="13.5" font-weight="bold" fill="#0f172a">1. Honda CRF1100L (Typ SD09, Bj. 2020)</text>
+  <text x="870" y="112" font-size="11.5" fill="#334155">• Africa Twin Adventure Sports (~240-250 kg)</text>
+  <text x="870" y="132" font-size="11.5" fill="#334155">• Auslegungslast Ständer: min. 600 kg statisch</text>
+  <text x="870" y="152" font-size="11.5" fill="#334155">• Original-Seitenständerschalter übernehmen</text>
+  <text x="870" y="172" font-size="11.5" fill="#334155">• Prüfmaß: Freigang Hauptständer &amp; Schwinge</text>
+  <text x="870" y="192" font-size="11.5" fill="#334155">• Doppel-Zugfeder nach Original-Vorbild</text>
+
+  <!-- Fahrzeug 2 -->
+  <rect x="855" y="225" width="310" height="145" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="870" y="250" font-size="13.5" font-weight="bold" fill="#0f172a">2. Honda NC750X (Typ RH09, Bj. 2024)</text>
+  <text x="870" y="272" font-size="11.5" fill="#334155">• Reise-Allrounder (~214-224 kg)</text>
+  <text x="870" y="292" font-size="11.5" fill="#334155">• Auslegungslast Ständer: min. 500 kg statisch</text>
+  <text x="870" y="312" font-size="11.5" fill="#334155">• Original-Seitenständerschalter übernehmen</text>
+  <text x="870" y="332" font-size="11.5" fill="#334155">• Prüfmaß: Schräglagenfreiheit &amp; Auspuff</text>
+  <text x="870" y="352" font-size="11.5" fill="#475569" font-style="italic">(Hinweis: Typcode RH09 prüfen: NC750X)</text>
+
+  <!-- Werkstoff & Bauvorgaben -->
+  <rect x="855" y="385" width="310" height="255" rx="5" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="870" y="410" font-size="13.5" font-weight="bold" fill="#92400e">FERTIGUNGS- &amp; TÜV-ECKDATEN</text>
+  <text x="870" y="434" font-size="11.5" fill="#1e293b">• Prinzip: Rein mechanisch (Weg B: Reset "-3")</text>
+  <text x="870" y="455" font-size="11.5" fill="#1e293b">• Federkraft: ~50–80 N (5–8 kg Ausfahrkraft)</text>
+  <text x="870" y="476" font-size="11.5" fill="#1e293b">• Stufen: 7 Rasterungen (-3 bis +3, à 15 mm)</text>
+  <text x="870" y="497" font-size="11.5" fill="#1e293b">• Material Rohre: Edelstahl 1.4301 / 42CrMo4</text>
+  <text x="870" y="518" font-size="11.5" fill="#1e293b">• Material Bolzen: Vergütungsstahl gehärtet</text>
+  <text x="870" y="539" font-size="11.5" fill="#1e293b">• Puffer: Gummianschlag oben bei Stufe -3</text>
+  <text x="870" y="560" font-size="11.5" fill="#1e293b">• Lagerung: IGUS-Gleitbuchsen / Bronze</text>
+  <text x="870" y="581" font-size="11.5" fill="#1e293b">• Fuß: Schwenkbare Verbreiterungsplatte</text>
+  <text x="870" y="602" font-size="11.5" fill="#1e293b">• Zulassung: TÜV-Einzelabnahme (§ 21 StVZO)</text>
+  <text x="870" y="623" font-size="11.5" fill="#dc2626" font-weight="bold">• Ziel: Keep-it-simple &amp; fernreisetauglich</text>
+
+  <!-- DIN-ähnliches Schriftfeld unten rechts -->
+  <rect x="855" y="660" width="310" height="155" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <line x1="855" y1="705" x2="1165" y2="705" stroke="#0f172a" stroke-width="1"/>
+  <line x1="855" y1="745" x2="1165" y2="745" stroke="#0f172a" stroke-width="1"/>
+  <line x1="855" y1="780" x2="1165" y2="780" stroke="#0f172a" stroke-width="1"/>
+  <line x1="1010" y1="705" x2="1010" y2="815" stroke="#0f172a" stroke-width="1"/>
+
+  <text x="865" y="680" font-size="10" fill="#64748b">BENENNUNG / PROJEKT</text>
+  <text x="865" y="697" font-size="12.5" font-weight="bold" fill="#0f172a">Rast-Seitenständer (±3 Stufen, Weg B)</text>
+
+  <text x="865" y="720" font-size="10" fill="#64748b">BAUART</text>
+  <text x="865" y="737" font-size="11" fill="#0f172a">Vierkant-Teleskop (Reset -3)</text>
+  <text x="1020" y="720" font-size="10" fill="#64748b">MASSSTAB</text>
+  <text x="1020" y="737" font-size="11" fill="#0f172a">Prinzipzeichnung</text>
+
+  <text x="865" y="760" font-size="10" fill="#64748b">ZIEL-FAHRZEUGE</text>
+  <text x="865" y="773" font-size="11" fill="#0f172a">CRF1100 (SD09) / RH09</text>
+  <text x="1020" y="760" font-size="10" fill="#64748b">DATUM</text>
+  <text x="1020" y="773" font-size="11" fill="#0f172a">12 / 2026</text>
+
+  <text x="865" y="795" font-size="10" fill="#64748b">STATUS</text>
+  <text x="865" y="809" font-size="11" font-weight="bold" fill="#2563eb">Anfrage Sonderumbau</text>
+  <text x="1020" y="795" font-size="10" fill="#64748b">BLATT</text>
+  <text x="1020" y="809" font-size="11" fill="#0f172a">1 / 1</text>
+</svg>
