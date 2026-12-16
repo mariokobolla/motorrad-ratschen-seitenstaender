@@ -1,0 +1,90 @@
+:root {
+  color-scheme: light;
+  --bg: #f8fafc;
+  --panel: #ffffff;
+  --panel-light: #e2e8f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #f6a83a;
+  --line: #cbd5e1;
+  --link: #854d0e;
+  --link-hover: #572f08;
+  --glow: #e2e8f0;
+  --notice-bg: #fffbeb;
+  --notice-text: #854d0e;
+  --notice-border: #d28a2b;
+  --code-bg: #f1f5f9;
+  --row-bg: #f8fafc;
+  --scene-accent: #1d4ed8;
+  --story-bg: #eff6ff;
+  --story-text: #1e3a8a;
+  --safe-bg: #dcfce7;
+  --safe-text: #166534;
+  --safe-border: #86efac;
+  --lock-bg: #fef3c7;
+  --lock-text: #92400e;
+  --lock-border: #fcd34d;
+  --move-bg: #dbeafe;
+  --move-text: #1e40af;
+  --move-border: #93c5fd;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f172a;
+  --panel: #1e293b;
+  --panel-light: #334155;
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --line: #475569;
+  --link: #ffd18b;
+  --link-hover: #fff0d6;
+  --glow: #263d57;
+  --notice-bg: #382a19;
+  --notice-text: #ffd18b;
+  --code-bg: #0f172a;
+  --row-bg: #ffffff08;
+  --scene-accent: #93c5fd;
+  --story-bg: #172554;
+  --story-text: #bfdbfe;
+  --safe-bg: #14332a;
+  --safe-text: #bbf7d0;
+  --safe-border: #4ade80;
+  --lock-bg: #382a19;
+  --lock-text: #fde68a;
+  --lock-border: #d28a2b;
+  --move-bg: #172554;
+  --move-text: #bfdbfe;
+  --move-border: #60a5fa;
+}
+
+.theme-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: .75rem;
+  margin-left: auto;
+}
+
+.theme-toggle {
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--panel);
+  color: var(--text);
+  padding: .7rem 1rem;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 650;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.theme-toggle:hover:not(:disabled) { background: var(--panel-light); }
+.theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.theme-message { color: var(--notice-text); font-size: .85rem; max-width: 24rem; }
+
+@media print {
+  :root[data-theme] { color-scheme: light; }
+  .theme-controls { display: none !important; }
+}

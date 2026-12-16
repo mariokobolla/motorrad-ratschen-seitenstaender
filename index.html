@@ -4,19 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Projektübersicht zum mechanischen Ratschen-Seitenständer mit sieben Raststufen für Honda CRF1100L SD09 und Honda NC750X RH09.">
-  <meta name="theme-color" content="#101c2c">
+  <meta name="theme-color" content="#f8fafc">
   <title>Sonderumbau: Ratschen-Seitenständer (±3 Stufen)</title>
+  <script>
+    (() => {
+      let theme = "light";
+      try {
+        if (localStorage.getItem("site-theme") === "dark") theme = "dark";
+      } catch (error) {
+        console.warn("Die gespeicherte Theme-Auswahl konnte nicht gelesen werden:", error);
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="./site-theme.css">
+  <script defer src="./site-theme.js"></script>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #101c2c;
-      --panel: #19283a;
-      --panel-light: #203349;
-      --text: #f3f6fa;
-      --muted: #bdc9d6;
-      --accent: #f6a83a;
-      --accent-dark: #713e08;
-      --line: #33475e;
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
     }
 
@@ -24,13 +28,13 @@
 
     body {
       margin: 0;
-      background: radial-gradient(ellipse at 85% 0, #263d57 0, var(--bg) 42rem);
+      background: radial-gradient(ellipse at 85% 0, var(--glow) 0, var(--bg) 42rem);
       color: var(--text);
       line-height: 1.6;
     }
 
-    a { color: #ffd18b; }
-    a:hover { color: #fff0d6; }
+    a { color: var(--link); }
+    a:hover { color: var(--link-hover); }
     a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 
     .wrap {
@@ -38,11 +42,12 @@
       margin-inline: auto;
     }
 
-    header { padding: clamp(3rem, 8vw, 6.5rem) 0 2.5rem; }
+    header { padding: clamp(1.25rem, 3vw, 2rem) 0 2.5rem; }
+    .header-tools { display: flex; margin-bottom: clamp(1.5rem, 5vw, 3rem); }
 
     .eyebrow {
       margin: 0 0 .7rem;
-      color: var(--accent);
+      color: var(--link);
       font-size: .82rem;
       font-weight: 750;
       letter-spacing: .12em;
@@ -103,7 +108,7 @@
       padding: clamp(1.2rem, 3vw, 1.8rem);
       border: 1px solid var(--line);
       border-radius: .9rem;
-      background: linear-gradient(145deg, #1d2e43, var(--panel));
+      background: var(--panel);
     }
 
     h2 { margin: 0 0 .7rem; font-size: 1.3rem; }
@@ -138,13 +143,13 @@
     .notice {
       margin-top: 1rem;
       padding: 1rem 1.2rem;
-      border: 1px solid #d28a2b;
+      border: 1px solid var(--notice-border);
       border-left: 5px solid var(--accent);
       border-radius: .65rem;
-      background: #382a19;
+      background: var(--notice-bg);
     }
 
-    .notice strong { color: #ffd18b; }
+    .notice strong { color: var(--notice-text); }
 
     .docs { margin-top: 1rem; }
     .docs ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -165,6 +170,11 @@
 </head>
 <body>
   <header class="wrap">
+    <div class="header-tools">
+      <div class="theme-controls">
+        <button class="theme-toggle" type="button">🌙 Dunkelmodus</button>
+      </div>
+    </div>
     <p class="eyebrow">Privates Motorrad-Sonderumbauprojekt</p>
     <h1>Sonderumbau: Ratschen-Seitenständer (±3 Stufen)</h1>
     <p class="intro">
@@ -176,7 +186,7 @@
       <a class="button" href="./03_konstruktion_und_zeichnungen/seitenstaender_animation.html">
         Interaktive Funktions-Animation ansehen
       </a>
-      <a class="button secondary" href="./01_konzept_und_lastenheft/anforderungsbeschreibung.md">
+      <a class="button secondary" href="./viewer.html?doc=01_konzept_und_lastenheft/anforderungsbeschreibung.md">
         Projekt-Eckdaten lesen
       </a>
     </div>
@@ -235,15 +245,15 @@
     <section class="card docs" aria-labelledby="docs-title">
       <h2 id="docs-title">Projektunterlagen</h2>
       <ul>
-        <li><a href="./01_konzept_und_lastenheft/anforderungsbeschreibung.md">Anforderungsbeschreibung</a></li>
-        <li><a href="./01_konzept_und_lastenheft/funktionsablauf.md">Funktionsablauf</a></li>
-        <li><a href="./02_fahrzeuge_und_aufmass/crf1100_sd09_checkliste.md">Aufmaß-Checkliste CRF1100L</a></li>
-        <li><a href="./02_fahrzeuge_und_aufmass/nc750x_rh09_checkliste.md">Aufmaß-Checkliste NC750X</a></li>
-        <li><a href="./03_konstruktion_und_zeichnungen/stueckliste_und_material.md">Stückliste und Material</a></li>
-        <li><a href="./04_werkstatt_und_tuev/tuev_einzelabnahme_infos.md">Werkstatt- und TÜV-Prüfpunkte</a></li>
-        <li><a href="./04_werkstatt_und_tuev/anfrage_email_vorlage.md">E-Mail-Vorlage für Werkstätten</a></li>
+        <li><a href="./viewer.html?doc=01_konzept_und_lastenheft/anforderungsbeschreibung.md">Anforderungsbeschreibung</a></li>
+        <li><a href="./viewer.html?doc=01_konzept_und_lastenheft/funktionsablauf.md">Funktionsablauf</a></li>
+        <li><a href="./viewer.html?doc=02_fahrzeuge_und_aufmass/crf1100_sd09_checkliste.md">Aufmaß-Checkliste CRF1100L</a></li>
+        <li><a href="./viewer.html?doc=02_fahrzeuge_und_aufmass/nc750x_rh09_checkliste.md">Aufmaß-Checkliste NC750X</a></li>
+        <li><a href="./viewer.html?doc=03_konstruktion_und_zeichnungen/stueckliste_und_material.md">Stückliste und Material</a></li>
+        <li><a href="./viewer.html?doc=04_werkstatt_und_tuev/tuev_einzelabnahme_infos.md">Werkstatt- und TÜV-Prüfpunkte</a></li>
+        <li><a href="./viewer.html?doc=04_werkstatt_und_tuev/anfrage_email_vorlage.md">E-Mail-Vorlage für Werkstätten</a></li>
       </ul>
-      <p class="muted" style="margin-top: 1rem">Es werden keine persönlichen Kontaktdaten veröffentlicht.</p>
+      <p class="muted" style="margin-top: 1rem">Die Unterlagen öffnen im Markdown-Viewer mit Druck-/PDF-Funktion. Es werden keine persönlichen Kontaktdaten veröffentlicht.</p>
     </section>
   </main>
 

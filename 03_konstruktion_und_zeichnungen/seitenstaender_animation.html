@@ -3,32 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8fafc" />
   <title>Ratschen-Seitenständer (±3 Stufen) – Konzept-Animation</title>
+  <script>
+    (() => {
+      let theme = "light";
+      try {
+        if (localStorage.getItem("site-theme") === "dark") theme = "dark";
+      } catch (error) {
+        console.warn("Die gespeicherte Theme-Auswahl konnte nicht gelesen werden:", error);
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../site-theme.css" />
+  <script defer src="../site-theme.js"></script>
   <style>
     * { box-sizing: border-box; font-family: "Segoe UI", Arial, sans-serif; }
-    body { margin: 0; padding: 18px; background: #0f172a; color: #f8fafc; display: flex; flex-direction: column; align-items: center; }
-    .container { max-width: 1060px; width: 100%; background: #ffffff; color: #0f172a; border-radius: 12px; padding: 18px; box-shadow: 0 20px 45px rgba(0,0,0,0.4); }
-    .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 12px; }
-    h1 { margin: 0; font-size: 19px; color: #0f172a; }
-    .sub { font-size: 12.5px; color: #475569; margin-top: 3px; }
-    .disclaimer { font-size: 11.5px; color: #92400e; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 6px; padding: 6px 10px; margin-bottom: 12px; }
+    body { margin: 0; padding: 18px; background: var(--bg); color: var(--text); display: flex; flex-direction: column; align-items: center; }
+    .container { max-width: 1060px; width: 100%; background: var(--panel); color: var(--text); border-radius: 12px; padding: 18px; box-shadow: 0 20px 45px rgba(0,0,0,0.15); }
+    .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 2px solid var(--line); padding-bottom: 12px; margin-bottom: 12px; }
+    h1 { margin: 0; font-size: 19px; color: var(--text); }
+    .sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .disclaimer { font-size: 11.5px; color: var(--notice-text); background: var(--notice-bg); border: 1px solid var(--notice-border); border-radius: 6px; padding: 6px 10px; margin-bottom: 12px; }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    button { border: 1.5px solid #cbd5e1; background: #f8fafc; color: #1e293b; padding: 8px 12px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
-    button:hover { background: #e2e8f0; }
+    button { border: 1.5px solid var(--line); background: var(--bg); color: var(--text); padding: 8px 12px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background-color 0.15s; }
+    button:hover { background: var(--panel-light); }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
     button.active { background: #2563eb; color: #ffffff; border-color: #1d4ed8; }
-    button.play-btn { background: #16a34a; color: #ffffff; border-color: #15803d; }
-    button.play-btn.paused { background: #d97706; border-color: #b45309; }
-    .story-bar { background: #eff6ff; border-left: 5px solid #2563eb; padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 54px; }
-    .story-title { font-weight: 700; font-size: 14.5px; color: #1e3a8a; }
-    .story-desc { font-size: 13px; color: #334155; margin-top: 2px; }
+    button.play-btn { background: #15803d; color: #ffffff; border-color: #166534; }
+    button.play-btn.paused { background: #b45309; border-color: #92400e; }
+    .story-bar { background: var(--story-bg); border-left: 5px solid var(--scene-accent); padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; min-height: 54px; }
+    .story-title { font-weight: 700; font-size: 14.5px; color: var(--story-text); }
+    .story-desc { font-size: 13px; color: var(--muted); margin-top: 2px; }
     .badge { padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap; }
-    .badge-safe { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-    .badge-lock { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
-    .badge-move { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .badge-safe { background: var(--safe-bg); color: var(--safe-text); border: 1px solid var(--safe-border); }
+    .badge-lock { background: var(--lock-bg); color: var(--lock-text); border: 1px solid var(--lock-border); }
+    .badge-move { background: var(--move-bg); color: var(--move-text); border: 1px solid var(--move-border); }
     .views { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; }
     @media (max-width: 850px) { .views { grid-template-columns: 1fr; } }
-    .panel { border: 1.5px solid #cbd5e1; border-radius: 8px; background: #f8fafc; overflow: hidden; }
-    .panel-title { background: #e2e8f0; padding: 7px 12px; font-size: 12.5px; font-weight: 700; color: #1e293b; display: flex; justify-content: space-between; }
+    .panel { border: 1.5px solid var(--line); border-radius: 8px; background: #ffffff; overflow: hidden; }
+    .panel-title { background: var(--panel-light); padding: 7px 12px; font-size: 12.5px; font-weight: 700; color: var(--text); display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; }
+    #stepCounter { color: var(--scene-accent); }
     svg { display: block; width: 100%; height: auto; background: #ffffff; }
   </style>
 </head>
@@ -39,7 +55,10 @@
       <h1>Ratschen-Seitenständer (±3 Stufen) – Konzept-Animation</h1>
       <div class="sub">Flache Mechanik (~12–14 mm) | CR/TPU-Faltenbalg | Feste Fußplatte (ballig) | Trockenlauf-Buchsen</div>
     </div>
-    <button id="btnPlay" class="play-btn" onclick="togglePlay()">⏸ Pause</button>
+    <div class="theme-controls">
+      <button id="btnPlay" class="play-btn" onclick="togglePlay()">⏸ Pause</button>
+      <button class="theme-toggle" type="button">🌙 Dunkelmodus</button>
+    </div>
   </div>
 
   <div class="disclaimer">
@@ -162,7 +181,7 @@
     <div class="panel">
       <div class="panel-title">
         <span>RÖNTGENBLICK: MECHANIK &amp; FALTENBALG</span>
-        <span id="stepCounter" style="color:#2563eb;">STUFE: -3</span>
+        <span id="stepCounter">STUFE: -3</span>
       </div>
       <svg id="svgMech" viewBox="0 0 380 420">
         <rect x="0" y="0" width="380" height="420" fill="#ffffff"/>
